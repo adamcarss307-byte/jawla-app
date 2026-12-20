@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="pageTitle">JAWLA - جولة</title>
+<title>JAWLA</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#0f172a;color:#fff;padding:12px;padding-bottom:100px}
@@ -23,169 +23,154 @@ button.blue{background:#3b82f6;color:#fff} button.orange{background:#f59e0b} but
 .prog{display:flex;justify-content:space-between;background:#0f172a;padding:9px;border-radius:10px;margin:5px 0}
 .currGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px} .currBox{background:#0f172a;padding:10px;border-radius:10px;text-align:center;border:1px solid #334155} .currBox b{font-size:17px;color:#22c55e}
 .prayGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px} .prayBox{background:#0f172a;padding:10px;border-radius:10px;text-align:center;border:1px solid #22c55e} .prayBox b{color:#f59e0b}
-#offlineBanner{display:none;background:#ef4444;color:#fff;text-align:center;padding:12px;border-radius:12px;margin-bottom:12px;font-weight:bold;animation:blink 1s infinite}
-@keyframes blink{50%{opacity:.6}}
+#offlineBanner{display:none;background:#ef4444;color:#fff;text-align:center;padding:12px;border-radius:12px;margin-bottom:12px;font-weight:bold}
 small{color:#94a3b8} #adminPanel{display:none} .adminBtn{position:fixed;bottom:12px;left:12px;width:44px;height:44px;border-radius:50%;background:#334155;font-size:20px;z-index:99;padding:0}
-.sosBtn{position:fixed;bottom:12px;right:12px;width:64px;height:64px;border-radius:50%;background:#ef4444;color:#fff;font-size:26px;z-index:99;padding:0;border:3px solid #fff;animation:blink 1.2s infinite}
+.sosBtn{position:fixed;bottom:12px;right:12px;width:64px;height:64px;border-radius:50%;background:#ef4444;color:#fff;font-size:26px;z-index:99;padding:0;border:3px solid #fff}
 .photoItem{position:relative;flex-shrink:0} .photoItem button{position:absolute;top:2px;left:2px;width:26px;height:26px;padding:0;font-size:12px;border-radius:50%}
+/* واجهة الدخول */
+#loginScreen{position:fixed;inset:0;background:#0f172a;z-index:999;overflow:auto;padding:16px;text-align:center}
+#loginScreen img{width:100%;height:190px;object-fit:cover;border-radius:16px}
+.loginCard{background:#1e293b;border-radius:16px;padding:16px;margin-top:12px;text-align:right}
 </style>
 </head>
 <body>
 
-<div id="offlineBanner">⚠️ ⛔ خطر - تقطعات الكونكسيون - ورك على الخريطة المسجلة لتحت باش ترجع</div>
+<!-- 👋 واجهة الدخول الأولى -->
+<div id="loginScreen">
+<img id="loginHero" src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80">
+<h1>🌍 JAWLA - جولة</h1>
+<p>اكتشف المغرب بذكاء | Discover Morocco Smartly</p>
+<div class="gallery" id="loginGallery"></div>
+<div class="loginCard">
+<b data-i18n="welcome">👋 مرحبا بيك - دخل معلوماتك باش تدخل</b>
+<input id="userName" placeholder="سميتك - Your Name - Ton Nom">
+<input id="userEmail" type="email" placeholder="Gmail ديالك - example@gmail.com">
+<label data-i18n="chooseLang">🌍 ختار اللغة ديالك:</label>
+<select id="loginLang">
+<option value="darija">🇲🇦 دارجة</option><option value="ar">🇸🇦 العربية</option><option value="fr">🇫🇷 Français</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="ja">🇯🇵 日本語</option><option value="pt">🇵🇹 Português</option><option value="ru">🇷🇺 Русский</option><option value="it">🇮🇹 Italiano</option>
+</select>
+<button class="gold" onclick="loginUser()" data-i18n="enterBtn">دخل للتطبيق 🚀</button>
+<button class="dark" onclick="loginGoogle()" data-i18n="gmailBtn">📧 دخل بـ Gmail</button>
+<small>باش تدخل - خاصك تسجل سميتك و Gmail - باش نعرفو شكون نتا</small>
+</div>
+</div>
 
+<div id="offlineBanner">⚠️ ⛔ خطر - تقطعات الكونكسيون</div>
 <div class="hero"><img id="heroImg" src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80"><h1 id="siteName">🌍 JAWLA - جولة</h1></div>
 <div class="topbar"><span>✨ <b id="siteSlogan">اكتشف المغرب بذكاء</b></span><span class="badge" id="gpsState">📍 GPS: OFF</span></div>
+<div style="background:#22c55e;color:#000;padding:10px;border-radius:12px;font-weight:bold;text-align:center;margin-bottom:12px" id="userWelcome">👋 مرحبا</div>
 <div class="gallery" id="gallery"></div>
 
-<label>🌍 بدل لغة الموقع كامل:</label>
+<label data-i18n="chooseLang">🌍 بدل لغة الموقع كامل:</label>
 <select id="langSel" onchange="changeLangFull()">
 <option value="darija">🇲🇦 دارجة</option><option value="ar">🇸🇦 العربية</option><option value="fr">🇫🇷 Français</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="ja">🇯🇵 日本語</option><option value="pt">🇵🇹 Português</option><option value="ru">🇷🇺 Русский</option><option value="it">🇮🇹 Italiano</option>
 </select>
+<button class="dark" onclick="logoutUser()" data-i18n="logout">🚪 بدل الحساب / خرج</button>
 
-<!-- 👑 ADMIN كامل -->
 <div class="card" id="adminPanel" style="border:2px solid #f59e0b">
-<b>👑 لوحة المدير - Admin - كولشي عندك</b><br><small>غي نتا كتشوفها - الكود: 1234</small>
-<input id="newSiteName" placeholder="سمية جديدة للموقع">
+<b>👑 لوحة المدير - Admin - كولشي عندك</b>
+<input id="newSiteName" placeholder="سمية جديدة">
 <input id="newSlogan" placeholder="شعار جديد">
 <b>🖼️ طلع تصويرة من التيليفون:</b>
 <input type="file" id="photoFile" accept="image/*" onchange="uploadPhoto(this)">
-<input id="newPhoto" placeholder="ولا لصق ليان تصويرة من Google">
-<button class="gold" onclick="saveSite()">حفظ التغييرات 💾</button>
-<button class="red" onclick="clearPhotos()">مسح كاع التصاور 🗑️</button>
-<hr>
+<input id="newPhoto" placeholder="ولا لصق ليان تصويرة">
+<button class="gold" onclick="saveSite()">حفظ 💾</button><button class="red" onclick="clearPhotos()">مسح كاع التصاور 🗑️</button><hr>
 <b>🔑 AI Key - سري</b><input id="keyInput" type="password" placeholder="AQ. ...">
 <button onclick="saveKey()">حفظ الـ Key ✅</button><button class="blue" onclick="testAI()">جرب AI 🧪</button><p id="testResult"></p><hr>
-<b>🕌 مدينة أوقات الصلاة الافتراضية</b>
-<input id="prayCity" placeholder="مثلا: Marrakech" value="Rabat">
-<button class="dark" onclick="savePrayCity()">حفظ المدينة 🕌</button><hr>
-<b>🔐 بدل الكود السري</b><input id="newPin" type="password" placeholder="كود جديد"><button class="red" onclick="changePin()">بدل الكود 🔐</button>
+<b>🕌 مدينة الصلاة</b><input id="prayCity" value="Rabat"><button class="dark" onclick="savePrayCity()">حفظ المدينة 🕌</button><hr>
+<b>🔐 بدل الكود</b><input id="newPin" type="password" placeholder="كود جديد"><button class="red" onclick="changePin()">بدل الكود 🔐</button>
 <button onclick="logoutAdmin()">خرج من Admin 🚪</button>
 </div>
 
-<!-- 🕌 أوقات الصلاة + أذكار -->
-<div class="card" style="border:2px solid #22c55e">
-<b>🕌 أوقات الصلاة - <span id="prayCityName">Rabat</span></b>
-<div class="prayGrid" id="prayGrid"><div class="prayBox">⏳ كنجيب أوقات الصلاة...</div></div>
-<button class="orange" onclick="getPrayerByGPS()">جيب أوقات الصلاة ديال بلاصتي 📍</button>
-<hr>
-<b>🤲 أذكار السفر</b>
-<p id="dhikrText" style="background:#0f172a;padding:10px;border-radius:10px">سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ - اللهم إنا نسألك في سفرنا هذا البر والتقوى</p>
-<div class="row"><button class="teal" onclick="speakDhikr()">🔊 سمع الدعاء</button><button class="blue" onclick="nextDhikr()">دعاء آخر ➡️</button></div>
-</div>
+<div class="card" style="border:2px solid #22c55e"><b data-i18n="prayer">🕌 أوقات الصلاة - <span id="prayCityName">Rabat</span></b><div class="prayGrid" id="prayGrid"><div class="prayBox">⏳...</div></div><button class="orange" onclick="getPrayerByGPS()" data-i18n="prayGPS">جيب أوقات الصلاة ديال بلاصتي 📍</button><hr><b data-i18n="dhikrTitle">🤲 أذكار السفر</b><p id="dhikrText" style="background:#0f172a;padding:10px;border-radius:10px">سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ</p><div class="row"><button class="teal" onclick="speakDhikr()" data-i18n="listenDhikr">🔊 سمع الدعاء</button><button class="blue" onclick="nextDhikr()" data-i18n="nextDhikr">دعاء آخر ➡️</button></div></div>
 
-<!-- 🚕 توصيل + حجز -->
-<div class="card" style="border:2px solid #a855f7">
-<b>🚕 توصيل و حجز السفر</b>
-<input id="travelDest" placeholder="فين بغيتي تمشي؟ مثلا: مراكش">
-<div class="row"><button style="background:#00c853" onclick="openInDrive()">🚕 inDrive - طاكسي رخيص</button><button class="blue" onclick="openBooking()">🏨 Booking - حجز فندق</button></div>
-<div class="row"><button class="orange" onclick="openBolt()">🛵 Bolt / Yango</button><button class="dark" onclick="openAirbnb()">🏠 Airbnb</button></div>
-</div>
+<div class="card" style="border:2px solid #a855f7"><b data-i18n="travel">🚕 توصيل و حجز السفر</b><input id="travelDest" placeholder="فين بغيتي تمشي؟"><div class="row"><button style="background:#00c853" onclick="openInDrive()">🚕 inDrive</button><button class="blue" onclick="openBooking()">🏨 Booking</button></div><div class="row"><button class="orange" onclick="openBolt()">🛵 Bolt</button><button class="dark" onclick="openAirbnb()">🏠 Airbnb</button></div></div>
 
-<!-- 🆘 أمان -->
-<div class="card" style="border:2px solid #ef4444">
-<b>🆘 أمان - إلا تلف / تقطع الانترنت</b>
-<div class="row"><button class="red" onclick="saveSafePlace()">📍 سجل بلاصتي الآمنة</button><button class="orange" onclick="showSavedMap()">🗺️ الخريطة المسجلة</button></div>
-<p id="savedPlaceInfo"><small>مازال ما سجلتي حتى بلاصة آمنة</small></p>
-<button class="red" onclick="sendSOS()">🆘 صيفط بلاصتي لصاحبي - SOS</button>
-<button class="blue" onclick="callEmergency()">📞 بوليس 19 / إسعاف 15</button>
-</div>
+<div class="card" style="border:2px solid #ef4444"><b data-i18n="safety">🆘 أمان - إلا تلف</b><div class="row"><button class="red" onclick="saveSafePlace()" data-i18n="saveSafe">📍 سجل بلاصتي الآمنة</button><button class="orange" onclick="showSavedMap()" data-i18n="savedMap">🗺️ الخريطة المسجلة</button></div><p id="savedPlaceInfo"><small>مازال ما سجلتي حتى بلاصة</small></p><button class="red" onclick="sendSOS()" data-i18n="sos">🆘 صيفط بلاصتي لصاحبي - SOS</button><button class="blue" onclick="callEmergency()" data-i18n="emergency">📞 بوليس 19 / إسعاف 15</button></div>
 
-<!-- 💰 صرف - بجوج اتجاهات -->
-<div class="card" style="border:2px solid #14b8a6">
-<b>💰 صرف العملات - بجوج اتجاهات</b>
-<label>من:</label>
-<select id="fromCurr"><option value="MAD">🇲🇦 درهم MAD</option><option value="USD">🇺🇸 دولار USD</option><option value="EUR">🇪🇺 أورو EUR</option><option value="GBP">🇬🇧 جنيه GBP</option><option value="CHF">🇨🇭 فرنك CHF</option><option value="CAD">🇨🇦 كندي CAD</option><option value="AED">🇦🇪 إماراتي AED</option><option value="SAR">🇸🇦 سعودي SAR</option><option value="JPY">🇯🇵 ين JPY</option></select>
-<input id="madAmount" type="number" value="1000" placeholder="شحال؟">
-<label>إلى:</label>
-<select id="toCurr"><option value="USD">🇺🇸 دولار USD</option><option value="EUR">🇪🇺 أورو EUR</option><option value="MAD">🇲🇦 درهم MAD</option><option value="GBP">🇬🇧 جنيه GBP</option><option value="CHF">🇨🇭 فرنك CHF</option><option value="CAD">🇨🇦 كندي CAD</option><option value="AED">🇦🇪 إماراتي AED</option><option value="SAR">🇸🇦 سعودي SAR</option><option value="JPY">🇯🇵 ين JPY</option></select>
-<button class="teal" onclick="convertMoney()">حول دابا 💱</button>
-<p id="convertResult" style="font-weight:bold;text-align:center;font-size:18px">1000 = ...</p>
-<div class="currGrid" id="currGrid"></div>
-<div class="row"><button class="orange" onclick="nearestExchange()">🏦 أقرب صرافة</button><button class="blue" onclick="nearestBank()">🏧 أقرب بنكة</button></div>
-</div>
+<div class="card" style="border:2px solid #14b8a6"><b data-i18n="currency">💰 صرف العملات - بجوج اتجاهات</b><label data-i18n="from">من:</label><select id="fromCurr"><option value="MAD">🇲🇦 درهم MAD</option><option value="USD">🇺🇸 دولار USD</option><option value="EUR">🇪🇺 أورو EUR</option><option value="GBP">🇬🇧 جنيه GBP</option><option value="CHF">🇨🇭 فرنك CHF</option><option value="CAD">🇨🇦 كندي CAD</option><option value="AED">🇦🇪 إماراتي AED</option><option value="SAR">🇸🇦 سعودي SAR</option><option value="JPY">🇯🇵 ين JPY</option></select><input id="madAmount" type="number" value="1000"><label data-i18n="to">إلى:</label><select id="toCurr"><option value="USD">🇺🇸 دولار USD</option><option value="EUR">🇪🇺 أورو EUR</option><option value="MAD">🇲🇦 درهم MAD</option><option value="GBP">🇬🇧 جنيه GBP</option><option value="CHF">🇨🇭 فرنك CHF</option><option value="CAD">🇨🇦 كندي CAD</option><option value="AED">🇦🇪 إماراتي AED</option><option value="SAR">🇸🇦 سعودي SAR</option><option value="JPY">🇯🇵 ين JPY</option></select><button class="teal" onclick="convertMoney()" data-i18n="convertBtn">حول دابا 💱</button><p id="convertResult" style="font-weight:bold;text-align:center">1000 = ...</p><div class="currGrid" id="currGrid"></div><div class="row"><button class="orange" onclick="nearestExchange()" data-i18n="exchange">🏦 أقرب صرافة</button><button class="blue" onclick="nearestBank()" data-i18n="bank">🏧 أقرب بنكة</button></div></div>
 
-<div class="card"><b>📍 GPS - فين بغيتي تمشي؟</b><input id="dest" placeholder="مثلا: جامع الفنا مراكش"><div class="row"><button class="orange" onclick="getGPS()">جيب بلاصتي 📍</button><button class="blue" onclick="goWalk()">🚶‍♂️ ديني مشيا</button></div><p id="gpsInfo"><small>ورك جيب بلاصتي</small></p><div class="mapbox"><iframe id="mapFrame" src="https://www.openstreetmap.org/export/embed.html?bbox=-7.65%2C33.55%2C-7.45%2C33.65&layer=mapnik&marker=33.5731%2C-7.5898"></iframe></div></div>
-<div class="card"><b>🧭 بوصلة</b><div id="compass"><div id="needle">🧭</div><div style="margin-top:78px;text-align:center" id="deg">0°</div></div><button class="orange" onclick="startCompass()">شعل البوصلة 🧭</button></div>
-<div class="card"><b>⏰ برنامج اليوم + منبه</b><input type="time" id="progTime" value="09:00"><input id="progText" placeholder="مثلا: نمشي لجامع الفنا"><button class="purple" onclick="addProg()">زيد للبرنامج + منبه 🔔</button><div id="progList"></div></div>
-<div class="card"><b>💰 ميزانية الرحلة</b><input id="totalBudget" type="number" placeholder="شحال عندك؟"><input id="expenseName" placeholder="شنو صرفتي؟"><input id="expenseAmt" type="number" placeholder="شحال؟"><button onclick="addExpense()">زيد مصروف ➕</button><p id="budgetInfo" style="font-weight:bold">💰 بقا ليك: 0 درهم</p><div id="expList"></div></div>
-<div class="card"><b>💬 سول AI</b><div id="chat"><div class="msg">أنا AI ديال جولة 🌍 سولني على أي بلاصة فالمغرب</div></div><textarea id="q" rows="2" placeholder="مثلا: عطيني برنامج 2 أيام فمراكش..."></textarea><div class="row"><button onclick="askAI()">سيفط 🚀</button><button class="orange" onclick="listenVoice()">🎤 هضر</button><button class="purple" onclick="speakLast()">🔊 سمع</button></div></div>
+<div class="card"><b data-i18n="gpsTitle">📍 GPS - فين بغيتي تمشي؟</b><input id="dest" placeholder="مثلا: جامع الفنا"><div class="row"><button class="orange" onclick="getGPS()" data-i18n="myPlace">جيب بلاصتي 📍</button><button class="blue" onclick="goWalk()" data-i18n="walk">🚶‍♂️ ديني مشيا</button></div><p id="gpsInfo"><small>ورك جيب بلاصتي</small></p><div class="mapbox"><iframe id="mapFrame" src="https://www.openstreetmap.org/export/embed.html?bbox=-7.65%2C33.55%2C-7.45%2C33.65&layer=mapnik&marker=33.5731%2C-7.5898"></iframe></div></div>
+<div class="card"><b>🧭 <span data-i18n="compass">بوصلة</span></b><div id="compass"><div id="needle">🧭</div><div style="margin-top:78px;text-align:center" id="deg">0°</div></div><button class="orange" onclick="startCompass()" data-i18n="compassBtn">شعل البوصلة 🧭</button></div>
+<div class="card"><b data-i18n="prog">⏰ برنامج اليوم + منبه</b><input type="time" id="progTime" value="09:00"><input id="progText" placeholder="مثلا: نمشي لجامع الفنا"><button class="purple" onclick="addProg()" data-i18n="progBtn">زيد للبرنامج + منبه 🔔</button><div id="progList"></div></div>
+<div class="card"><b data-i18n="budget">💰 ميزانية الرحلة</b><input id="totalBudget" type="number" placeholder="شحال عندك؟"><input id="expenseName" placeholder="شنو صرفتي؟"><input id="expenseAmt" type="number" placeholder="شحال؟"><button onclick="addExpense()" data-i18n="expenseBtn">زيد مصروف ➕</button><p id="budgetInfo" style="font-weight:bold">💰 بقا ليك: 0 درهم</p><div id="expList"></div></div>
+
+<!-- 💬 AI - زر كتابة بوحدو + زر تكلم بوحدو -->
+<div class="card"><b data-i18n="aiTitle">💬 سول AI</b><div id="chat"><div class="msg">أنا AI ديال جولة 🌍 سولني على أي بلاصة فالمغرب</div></div><textarea id="q" rows="2" placeholder="كتب سؤالك هنا..."></textarea><button onclick="askAI()" data-i18n="sendWrite">✍️ سيفط كتابة - جاوبني كتابة</button><div class="row"><button class="orange" onclick="listenVoice()" data-i18n="speakBtn">🎤 هضر معايا - سول بصوتك</button><button class="purple" onclick="speakLast()" data-i18n="listenAns">🔊 تكلم - سمع الجواب بصوت</button></div><small>⚠️ AI ما غاديش يهضر بوحدو - حتى تورك على زر 🔊 تكلم عاد يهضر</small></div>
 
 <button class="adminBtn" onclick="openAdmin()">⚙️</button>
 <button class="sosBtn" onclick="sendSOS()">🆘</button>
 
 <script>
-let myLat=33.5731, myLng=-7.5898, lastAnswer='', progs=[], exps=[], rates=null, dhikrIdx=0;
-let photos=JSON.parse(localStorage.getItem('jawla_photos')||'["https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80","https://images.unsplash.com/photo-1553342385-111fd6bc6ab3?w=800&q=80"]');
+let myLat=33.5731, myLng=-7.5898, lastAnswer='', progs=[], exps=[], isAdmin=false;
+let photos=JSON.parse(localStorage.getItem('jawla_photos')||'["https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80","https://images.unsplash.com/photo-1553342385-111fd6bc6ab3?w=800&q=80","https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=800&q=80"]');
 let siteName=localStorage.getItem('jawla_site')||'🌍 JAWLA - جولة'; let slogan=localStorage.getItem('jawla_slogan')||'اكتشف المغرب بذكاء'; let hero=localStorage.getItem('jawla_hero')||photos[0];
-document.getElementById('siteName').innerText=siteName; document.getElementById('siteSlogan').innerText=slogan; document.getElementById('heroImg').src=hero;
-function renderGallery(){ document.getElementById('gallery').innerHTML=photos.map((p,i)=>`<div class="photoItem"><img src="${p}" onclick="document.getElementById('heroImg').src='${p}'"><button class="red" onclick="event.stopPropagation();deletePhoto(${i})">X</button></div>`).join(''); } renderGallery();
-function deletePhoto(i){ if(!confirm('تحيد هاد التصويرة؟')) return; photos.splice(i,1); localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); }
-function clearPhotos(){ if(!confirm('تمسح كاع التصاور؟')) return; photos=[]; localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); }
-function uploadPhoto(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{ photos.push(e.target.result); try{ localStorage.setItem('jawla_photos',JSON.stringify(photos)); }catch(err){ alert('⚠️ التصويرة كبيرة بزاف - جرب تصويرة صغيرة'); photos.pop(); return; } renderGallery(); document.getElementById('heroImg').src=e.target.result; alert('✅ تصاوبات - طلعات من التيليفون ديالك'); }; r.readAsDataURL(f); }
+document.getElementById('siteName').innerText=siteName; document.getElementById('siteSlogan').innerText=slogan; document.getElementById('heroImg').src=hero; document.getElementById('loginHero').src=hero;
 
-const TR={darija:{},ar:{},fr:{},en:{},es:{},de:{},ja:{},pt:{},ru:{},it:{}};
-function changeLangFull(){ let l=document.getElementById('langSel').value; localStorage.setItem('jawla_lang',l); document.documentElement.dir=(['en','fr','es','de','ja','pt','ru','it'].includes(l))?'ltr':'rtl'; }
-if(localStorage.getItem('jawla_lang')) document.getElementById('langSel').value=localStorage.getItem('jawla_lang');
+// 👤 دخول المستخدم - Gmail + سمية
+function loginUser(){ let n=document.getElementById('userName').value.trim(); let e=document.getElementById('userEmail').value.trim(); let l=document.getElementById('loginLang').value; if(!n) return alert('كتب سميتك بعدا'); if(!e || !e.includes('@')) return alert('كتب Gmail ديالك - مثلا adam@gmail.com'); localStorage.setItem('jawla_user',JSON.stringify({name:n,email:e,lang:l})); document.getElementById('langSel').value=l; applyUser(); changeLangFull(); }
+function loginGoogle(){ let e=prompt('كتب Gmail ديالك:'); if(!e) return; document.getElementById('userEmail').value=e; let n=prompt('كتب سميتك:'); if(n) document.getElementById('userName').value=n; alert('✅ Gmail تقبل - ورك دخل للتطبيق'); }
+function applyUser(){ let u=JSON.parse(localStorage.getItem('jawla_user')||'null'); if(!u) return; document.getElementById('loginScreen').style.display='none'; document.getElementById('userWelcome').innerHTML='👋 مرحبا بيك '+u.name+' - '+u.email+' - 🌍 لغتك: '+u.lang; document.getElementById('langSel').value=u.lang; }
+function logoutUser(){ localStorage.removeItem('jawla_user'); location.reload(); }
+applyUser();
 
-// 🕌 أوقات الصلاة
-let dhikrs=["سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ","اللهم إنا نسألك في سفرنا هذا البر والتقوى ومن العمل ما ترضى","اللهم هون علينا سفرنا هذا واطو عنا بعده","أستودع الله دينك وأمانتك وخواتيم عملك","الله أكبر الله أكبر الله أكبر - سبحان الذي سخر لنا هذا"];
+// 🌍 ترجمة كاملة - 10 لغات - دابا خدامة بصح
+const TR={
+darija:{welcome:'👋 مرحبا بيك - دخل معلوماتك باش تدخل',chooseLang:'🌍 بدل لغة الموقع كامل:',enterBtn:'دخل للتطبيق 🚀',gmailBtn:'📧 دخل بـ Gmail',logout:'🚪 بدل الحساب / خرج',prayer:'🕌 أوقات الصلاة',prayGPS:'جيب أوقات الصلاة ديال بلاصتي 📍',dhikrTitle:'🤲 أذكار السفر',listenDhikr:'🔊 سمع الدعاء',nextDhikr:'دعاء آخر ➡️',travel:'🚕 توصيل و حجز السفر',safety:'🆘 أمان - إلا تلف',saveSafe:'📍 سجل بلاصتي الآمنة',savedMap:'🗺️ الخريطة المسجلة',sos:'🆘 صيفط بلاصتي لصاحبي - SOS',emergency:'📞 بوليس 19 / إسعاف 15',currency:'💰 صرف العملات - بجوج اتجاهات',from:'من:',to:'إلى:',convertBtn:'حول دابا 💱',exchange:'🏦 أقرب صرافة',bank:'🏧 أقرب بنكة',gpsTitle:'📍 GPS - فين بغيتي تمشي؟',myPlace:'جيب بلاصتي 📍',walk:'🚶‍♂️ ديني مشيا',compass:'بوصلة',compassBtn:'شعل البوصلة 🧭',prog:'⏰ برنامج اليوم + منبه',progBtn:'زيد للبرنامج + منبه 🔔',budget:'💰 ميزانية الرحلة',expenseBtn:'زيد مصروف ➕',aiTitle:'💬 سول AI',sendWrite:'✍️ سيفط كتابة - جاوبني كتابة',speakBtn:'🎤 هضر معايا - سول بصوتك',listenAns:'🔊 تكلم - سمع الجواب بصوت'},
+ar:{welcome:'👋 أهلا بك - أدخل معلوماتك للدخول',chooseLang:'🌍 تغيير لغة الموقع بالكامل:',enterBtn:'ادخل للتطبيق 🚀',gmailBtn:'📧 الدخول بـ Gmail',logout:'🚪 تغيير الحساب / خروج',prayer:'🕌 أوقات الصلاة',prayGPS:'أوقات الصلاة لمكاني 📍',dhikrTitle:'🤲 أذكار السفر',listenDhikr:'🔊 اسمع الدعاء',nextDhikr:'دعاء آخر ➡️',travel:'🚕 توصيل وحجز السفر',safety:'🆘 أمان - إذا ضعت',saveSafe:'📍 سجل مكاني الآمن',savedMap:'🗺️ الخريطة المسجلة',sos:'🆘 أرسل مكاني لصديقي - SOS',emergency:'📞 شرطة 19 / إسعاف 15',currency:'💰 صرف العملات - باتجاهين',from:'من:',to:'إلى:',convertBtn:'حول الآن 💱',exchange:'🏦 أقرب صرافة',bank:'🏧 أقرب بنك',gpsTitle:'📍 GPS - أين تريد أن تذهب؟',myPlace:'مكاني 📍',walk:'🚶‍♂️ خذني مشيا',compass:'بوصلة',compassBtn:'شغل البوصلة 🧭',prog:'⏰ برنامج اليوم + منبه',progBtn:'أضف + منبه 🔔',budget:'💰 ميزانية الرحلة',expenseBtn:'أضف مصروف ➕',aiTitle:'💬 اسأل الذكاء الاصطناعي',sendWrite:'✍️ أرسل كتابة',speakBtn:'🎤 تكلم معي - اسأل بصوتك',listenAns:'🔊 تكلم - اسمع الجواب بصوت'},
+fr:{welcome:'👋 Bienvenue - Entre tes infos pour entrer',chooseLang:'🌍 Changer toute la langue du site:',enterBtn:'Entrer dans l\'app 🚀',gmailBtn:'📧 Entrer avec Gmail',logout:'🚪 Changer de compte / Sortir',prayer:'🕌 Heures de prière',prayGPS:'Prières de ma position 📍',dhikrTitle:'🤲 Invocations de voyage',listenDhikr:'🔊 Écouter l\'invocation',nextDhikr:'Autre invocation ➡️',travel:'🚕 Transport et Réservation',safety:'🆘 Sécurité - Si perdu',saveSafe:'📍 Enregistrer mon lieu sûr',savedMap:'🗺️ Carte enregistrée',sos:'🆘 Envoyer ma position à mon ami - SOS',emergency:'📞 Police 19 / Ambulance 15',currency:'💰 Change - Deux sens',from:'De:',to:'Vers:',convertBtn:'Convertir 💱',exchange:'🏦 Change le plus proche',bank:'🏧 Banque la plus proche',gpsTitle:'📍 GPS - Où veux-tu aller ?',myPlace:'Ma position 📍',walk:'🚶‍♂️ Guide-moi à pied',compass:'Boussole',compassBtn:'Activer boussole 🧭',prog:'⏰ Programme + Alarme',progBtn:'Ajouter + Alarme 🔔',budget:'💰 Budget voyage',expenseBtn:'Ajouter dépense ➕',aiTitle:'💬 Demande à IA',sendWrite:'✍️ Envoyer par écrit',speakBtn:'🎤 Parle-moi - Demande par voix',listenAns:'🔊 Parle - Écoute la réponse'},
+en:{welcome:'👋 Welcome - Enter your info to enter',chooseLang:'🌍 Change FULL site language:',enterBtn:'Enter App 🚀',gmailBtn:'📧 Enter with Gmail',logout:'🚪 Change Account / Logout',prayer:'🕌 Prayer Times',prayGPS:'Prayer times of my place 📍',dhikrTitle:'🤲 Travel Duas',listenDhikr:'🔊 Listen Dua',nextDhikr:'Next Dua ➡️',travel:'🚕 Transport & Booking',safety:'🆘 Safety - If lost',saveSafe:'📍 Save my safe place',savedMap:'🗺️ Saved Map',sos:'🆘 Send my location to friend - SOS',emergency:'📞 Police 19 / Ambulance 15',currency:'💰 Currency - Both Ways',from:'From:',to:'To:',convertBtn:'Convert Now 💱',exchange:'🏦 Nearest Exchange',bank:'🏧 Nearest Bank',gpsTitle:'📍 GPS - Where do you want to go?',myPlace:'My Location 📍',walk:'🚶‍♂️ Take me walking',compass:'Compass',compassBtn:'Start Compass 🧭',prog:'⏰ Program + Alarm',progBtn:'Add + Alarm 🔔',budget:'💰 Trip Budget',expenseBtn:'Add Expense ➕',aiTitle:'💬 Ask AI',sendWrite:'✍️ Send Written - Answer written',speakBtn:'🎤 Talk to me - Ask by voice',listenAns:'🔊 Speak - Listen answer'},
+es:{welcome:'👋 Bienvenido - Ingresa tus datos',chooseLang:'🌍 Cambiar TODO el idioma del sitio:',enterBtn:'Entrar a la App 🚀',gmailBtn:'📧 Entrar con Gmail',logout:'🚪 Cambiar cuenta / Salir',prayer:'🕌 Horarios de oración',prayGPS:'Oración de mi lugar 📍',dhikrTitle:'🤲 Duas de viaje',listenDhikr:'🔊 Escuchar Dua',nextDhikr:'Otra Dua ➡️',travel:'🚕 Transporte y Reserva',safety:'🆘 Seguridad - Si perdido',saveSafe:'📍 Guardar lugar seguro',savedMap:'🗺️ Mapa guardado',sos:'🆘 Enviar mi ubicación a amigo - SOS',emergency:'📞 Policía 19 / Ambulancia 15',currency:'💰 Cambio - Ambos sentidos',from:'De:',to:'A:',convertBtn:'Convertir 💱',exchange:'🏦 Cambio más cercano',bank:'🏧 Banco más cercano',gpsTitle:'📍 GPS - ¿Dónde quieres ir?',myPlace:'Mi ubicación 📍',walk:'🚶‍♂️ Llévame caminando',compass:'Brújula',compassBtn:'Iniciar brújula 🧭',prog:'⏰ Programa + Alarma',progBtn:'Añadir + Alarma 🔔',budget:'💰 Presupuesto',expenseBtn:'Añadir gasto ➕',aiTitle:'💬 Pregunta a IA',sendWrite:'✍️ Enviar escrito',speakBtn:'🎤 Háblame - Pregunta por voz',listenAns:'🔊 Habla - Escucha respuesta'},
+de:{welcome:'👋 Willkommen - Gib deine Daten ein',chooseLang:'🌍 Ganze Sprache ändern:',enterBtn:'App betreten 🚀',gmailBtn:'📧 Mit Gmail eintreten',logout:'🚪 Konto wechseln / Abmelden',prayer:'🕌 Gebetszeiten',prayGPS:'Gebetszeiten meines Ortes 📍',dhikrTitle:'🤲 Reise-Duas',listenDhikr:'🔊 Dua anhören',nextDhikr:'Nächste Dua ➡️',travel:'🚕 Transport & Buchung',safety:'🆘 Sicherheit - Wenn verloren',saveSafe:'📍 Sicheren Ort speichern',savedMap:'🗺️ Gespeicherte Karte',sos:'🆘 Meinen Standort an Freund senden - SOS',emergency:'📞 Polizei 19 / Krankenwagen 15',currency:'💰 Wechsel - Beide Richtungen',from:'Von:',to:'Zu:',convertBtn:'Jetzt umrechnen 💱',exchange:'🏦 Nächste Wechselstube',bank:'🏧 Nächste Bank',gpsTitle:'📍 GPS - Wohin willst du?',myPlace:'Mein Standort 📍',walk:'🚶‍♂️ Zu Fuß führen',compass:'Kompass',compassBtn:'Kompass starten 🧭',prog:'⏰ Programm + Alarm',progBtn:'Hinzufügen + Alarm 🔔',budget:'💰 Reisebudget',expenseBtn:'Ausgabe hinzufügen ➕',aiTitle:'💬 Frag die KI',sendWrite:'✍️ Schriftlich senden',speakBtn:'🎤 Sprich mit mir - Per Stimme fragen',listenAns:'🔊 Sprich - Antwort anhören'},
+ja:{welcome:'👋 ようこそ - 情報を入力',chooseLang:'🌍 サイト全体の言語を変更:',enterBtn:'アプリに入る 🚀',gmailBtn:'📧 Gmailで入る',logout:'🚪 アカウント変更 / ログアウト',prayer:'🕌 礼拝時間',prayGPS:'私の場所の礼拝時間 📍',dhikrTitle:'🤲 旅行のドゥアー',listenDhikr:'🔊 ドゥアーを聞く',nextDhikr:'次のドゥアー ➡️',travel:'🚕 送迎と予約',safety:'🆘 安全 - 迷った場合',saveSafe:'📍 安全な場所を保存',savedMap:'🗺️ 保存された地図',sos:'🆘 友達に場所を送る - SOS',emergency:'📞 警察 19 / 救急車 15',currency:'💰 通貨 - 両方向',from:'から:',to:'へ:',convertBtn:'変換 💱',exchange:'🏦 最寄りの両替所',bank:'🏧 最寄りの銀行',gpsTitle:'📍 GPS - どこに行きたい？',myPlace:'私の位置 📍',walk:'🚶‍♂️ 歩いて案内',compass:'コンパス',compassBtn:'コンパス開始 🧭',prog:'⏰ 予定 + アラーム',progBtn:'追加 + アラーム 🔔',budget:'💰 旅行予算',expenseBtn:'支出を追加 ➕',aiTitle:'💬 AIに聞く',sendWrite:'✍️ 文章で送る',speakBtn:'🎤 話して - 声で聞く',listenAns:'🔊 話して - 答えを聞く'},
+pt:{welcome:'👋 Bem-vindo - Coloca teus dados',chooseLang:'🌍 Mudar TODO o idioma do site:',enterBtn:'Entrar na App 🚀',gmailBtn:'📧 Entrar com Gmail',logout:'🚪 Mudar conta / Sair',prayer:'🕌 Horários de oração',prayGPS:'Oração do meu lugar 📍',dhikrTitle:'🤲 Duas de viagem',listenDhikr:'🔊 Ouvir Dua',nextDhikr:'Próxima Dua ➡️',travel:'🚕 Transporte e Reserva',safety:'🆘 Segurança - Se perdido',saveSafe:'📍 Salvar lugar seguro',savedMap:'🗺️ Mapa salvo',sos:'🆘 Enviar localização ao amigo - SOS',emergency:'📞 Polícia 19 / Ambulância 15',currency:'💰 Câmbio - Dois sentidos',from:'De:',to:'Para:',convertBtn:'Converter 💱',exchange:'🏦 Câmbio mais próximo',bank:'🏧 Banco mais próximo',gpsTitle:'📍 GPS - Onde queres ir?',myPlace:'Minha localização 📍',walk:'🚶‍♂️ Leva-me a pé',compass:'Bússola',compassBtn:'Iniciar bússola 🧭',prog:'⏰ Programa + Alarme',progBtn:'Adicionar + Alarme 🔔',budget:'💰 Orçamento',expenseBtn:'Adicionar despesa ➕',aiTitle:'💬 Pergunta à IA',sendWrite:'✍️ Enviar escrito',speakBtn:'🎤 Fala comigo - Pergunta por voz',listenAns:'🔊 Fala - Ouve resposta'},
+ru:{welcome:'👋 Добро пожаловать - Введи данные',chooseLang:'🌍 Сменить ВЕСЬ язык сайта:',enterBtn:'Войти в приложение 🚀',gmailBtn:'📧 Войти через Gmail',logout:'🚪 Сменить аккаунт / Выйти',prayer:'🕌 Время молитвы',prayGPS:'Молитва моего места 📍',dhikrTitle:'🤲 Дуа путешествия',listenDhikr:'🔊 Слушать дуа',nextDhikr:'Следующее дуа ➡️',travel:'🚕 Транспорт и Бронирование',safety:'🆘 Безопасность - Если потерялся',saveSafe:'📍 Сохранить безопасное место',savedMap:'🗺️ Сохранённая карта',sos:'🆘 Отправить место другу - SOS',emergency:'📞 Полиция 19 / Скорая 15',currency:'💰 Обмен - В обе стороны',from:'От:',to:'К:',convertBtn:'Конвертировать 💱',exchange:'🏦 Ближайший обменник',bank:'🏧 Ближайший банк',gpsTitle:'📍 GPS - Куда хочешь?',myPlace:'Моё место 📍',walk:'🚶‍♂️ Веди пешком',compass:'Компас',compassBtn:'Запустить компас 🧭',prog:'⏰ Программа + Будильник',progBtn:'Добавить + Будильник 🔔',budget:'💰 Бюджет',expenseBtn:'Добавить расход ➕',aiTitle:'💬 Спроси ИИ',sendWrite:'✍️ Отправить письменно',speakBtn:'🎤 Поговори со мной - Спроси голосом',listenAns:'🔊 Говори - Слушай ответ'},
+it:{welcome:'👋 Benvenuto - Inserisci i tuoi dati',chooseLang:'🌍 Cambia TUTTA la lingua del sito:',enterBtn:'Entra nell\'App 🚀',gmailBtn:'📧 Entra con Gmail',logout:'🚪 Cambia account / Esci',prayer:'🕌 Orari di preghiera',prayGPS:'Preghiera del mio posto 📍',dhikrTitle:'🤲 Dua di viaggio',listenDhikr:'🔊 Ascolta Dua',nextDhikr:'Prossima Dua ➡️',travel:'🚕 Trasporto e Prenotazione',safety:'🆘 Sicurezza - Se perso',saveSafe:'📍 Salva luogo sicuro',savedMap:'🗺️ Mappa salvata',sos:'🆘 Invia posizione ad amico - SOS',emergency:'📞 Polizia 19 / Ambulanza 15',currency:'💰 Cambio - Entrambi i sensi',from:'Da:',to:'A:',convertBtn:'Converti 💱',exchange:'🏦 Cambio più vicino',bank:'🏧 Banca più vicina',gpsTitle:'📍 GPS - Dove vuoi andare?',myPlace:'La mia posizione 📍',walk:'🚶‍♂️ Guidami a piedi',compass:'Bussola',compassBtn:'Avvia bussola 🧭',prog:'⏰ Programma + Sveglia',progBtn:'Aggiungi + Sveglia 🔔',budget:'💰 Budget viaggio',expenseBtn:'Aggiungi spesa ➕',aiTitle:'💬 Chiedi a IA',sendWrite:'✍️ Invia scritto',speakBtn:'🎤 Parlami - Chiedi con voce',listenAns:'🔊 Parla - Ascolta risposta'}
+};
+function changeLangFull(){ let l=document.getElementById('langSel').value; localStorage.setItem('jawla_lang',l); let u=JSON.parse(localStorage.getItem('jawla_user')||'null'); if(u){ u.lang=l; localStorage.setItem('jawla_user',JSON.stringify(u)); } let d=TR[l]||TR.darija; document.querySelectorAll('[data-i18n]').forEach(el=>{ let k=el.getAttribute('data-i18n'); if(d[k]) el.innerText=d[k]; }); document.documentElement.dir=(['en','fr','es','de','ja','pt','ru','it'].includes(l))?'ltr':'rtl'; document.documentElement.lang=l; }
+if(localStorage.getItem('jawla_lang')){ document.getElementById('langSel').value=localStorage.getItem('jawla_lang'); document.getElementById('loginLang').value=localStorage.getItem('jawla_lang'); changeLangFull(); }
+
+// 🖼️ تصاور - X غي عند Admin
+function renderGallery(){ document.getElementById('gallery').innerHTML=photos.map((p,i)=>`<div class="photoItem"><img src="${p}" onclick="document.getElementById('heroImg').src='${p}'">${isAdmin?`<button class="red" onclick="event.stopPropagation();deletePhoto(${i})">X</button>`:''}</div>`).join(''); document.getElementById('loginGallery').innerHTML=photos.map(p=>`<img src="${p}">`).join(''); } renderGallery();
+function deletePhoto(i){ if(!isAdmin) return alert('⛔ ما عندكش صلاحية - غي Admin'); if(!confirm('تحيد هاد التصويرة؟')) return; photos.splice(i,1); localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); }
+function clearPhotos(){ if(!isAdmin) return; photos=[]; localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); }
+function uploadPhoto(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{ photos.push(e.target.result); try{ localStorage.setItem('jawla_photos',JSON.stringify(photos)); }catch(err){ alert('⚠️ التصويرة كبيرة - جرب وحدة صغيرة'); photos.pop(); return; } renderGallery(); document.getElementById('heroImg').src=e.target.result; alert('✅ طلعات من التيليفون'); }; r.readAsDataURL(f); }
+
+let dhikrIdx=0; let dhikrs=["سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ","اللهم إنا نسألك في سفرنا هذا البر والتقوى","اللهم هون علينا سفرنا هذا واطو عنا بعده","أستودع الله دينك وأمانتك وخواتيم عملك","الله أكبر الله أكبر - سبحان الذي سخر لنا هذا"];
 function nextDhikr(){ dhikrIdx=(dhikrIdx+1)%dhikrs.length; document.getElementById('dhikrText').innerText=dhikrs[dhikrIdx]; }
 function speakDhikr(){ let u=new SpeechSynthesisUtterance(document.getElementById('dhikrText').innerText); u.lang='ar-SA'; speechSynthesis.speak(u); }
-async function loadPrayer(city){ document.getElementById('prayCityName').innerText=city; try{ let r=await fetch('https://api.aladhan.com/v1/timingsByAddress?address='+encodeURIComponent(city+', Morocco')+'&method=5'); let d=await r.json(); let t=d.data.timings; document.getElementById('prayGrid').innerHTML=`<div class="prayBox">🌅 الفجر<br><b>${t.Fajr}</b></div><div class="prayBox">☀️ الشروق<br><b>${t.Sunrise}</b></div><div class="prayBox">🕌 الظهر<br><b>${t.Dhuhr}</b></div><div class="prayBox">🕋 العصر<br><b>${t.Asr}</b></div><div class="prayBox">🌇 المغرب<br><b>${t.Maghrib}</b></div><div class="prayBox">🌙 العشاء<br><b>${t.Isha}</b></div>`; }catch(e){ document.getElementById('prayGrid').innerHTML='<div class="prayBox">الفجر 06:15 | الظهر 13:30 | العصر 16:45 | المغرب 19:20 | العشاء 20:40 - تقريبي</div>'; } }
-function savePrayCity(){ let c=document.getElementById('prayCity').value.trim()||'Rabat'; localStorage.setItem('jawla_prayCity',c); loadPrayer(c); alert('✅ تحفظات المدينة: '+c); }
-function getPrayerByGPS(){ if(!navigator.geolocation) return; navigator.geolocation.getCurrentPosition(async p=>{ try{ let r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=5`); let d=await r.json(); let t=d.data.timings; document.getElementById('prayCityName').innerText='بلاصتك GPS'; document.getElementById('prayGrid').innerHTML=`<div class="prayBox">🌅 الفجر<br><b>${t.Fajr}</b></div><div class="prayBox">☀️ الشروق<br><b>${t.Sunrise}</b></div><div class="prayBox">🕌 الظهر<br><b>${t.Dhuhr}</b></div><div class="prayBox">🕋 العصر<br><b>${t.Asr}</b></div><div class="prayBox">🌇 المغرب<br><b>${t.Maghrib}</b></div><div class="prayBox">🌙 العشاء<br><b>${t.Isha}</b></div>`; }catch(e){} }); }
+async function loadPrayer(city){ document.getElementById('prayCityName').innerText=city; try{ let r=await fetch('https://api.aladhan.com/v1/timingsByAddress?address='+encodeURIComponent(city+', Morocco')+'&method=5'); let d=await r.json(); let t=d.data.timings; document.getElementById('prayGrid').innerHTML=`<div class="prayBox">🌅 الفجر<br><b>${t.Fajr}</b></div><div class="prayBox">☀️ الشروق<br><b>${t.Sunrise}</b></div><div class="prayBox">🕌 الظهر<br><b>${t.Dhuhr}</b></div><div class="prayBox">🕋 العصر<br><b>${t.Asr}</b></div><div class="prayBox">🌇 المغرب<br><b>${t.Maghrib}</b></div><div class="prayBox">🌙 العشاء<br><b>${t.Isha}</b></div>`; }catch(e){} }
+function savePrayCity(){ let c=document.getElementById('prayCity').value.trim()||'Rabat'; localStorage.setItem('jawla_prayCity',c); loadPrayer(c); }
+function getPrayerByGPS(){ if(!navigator.geolocation) return; navigator.geolocation.getCurrentPosition(async p=>{ let r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=5`); let d=await r.json(); let t=d.data.timings; document.getElementById('prayCityName').innerText='GPS'; document.getElementById('prayGrid').innerHTML=`<div class="prayBox">🌅 الفجر<br><b>${t.Fajr}</b></div><div class="prayBox">☀️ الشروق<br><b>${t.Sunrise}</b></div><div class="prayBox">🕌 الظهر<br><b>${t.Dhuhr}</b></div><div class="prayBox">🕋 العصر<br><b>${t.Asr}</b></div><div class="prayBox">🌇 المغرب<br><b>${t.Maghrib}</b></div><div class="prayBox">🌙 العشاء<br><b>${t.Isha}</b></div>`; }); }
 loadPrayer(localStorage.getItem('jawla_prayCity')||'Rabat');
-
-// 🚕 inDrive + Booking
-function openInDrive(){ let d=document.getElementById('travelDest').value.trim()||document.getElementById('dest').value.trim()||'Marrakech'; window.open('https://indrive.com/city/'+encodeURIComponent(d),'_blank'); setTimeout(()=>{ window.open('https://play.google.com/store/search?q=inDrive&c=apps','_blank'); },500); }
+function openInDrive(){ let d=document.getElementById('travelDest').value.trim()||'Marrakech'; window.open('https://indrive.com/city/'+encodeURIComponent(d),'_blank'); }
 function openBooking(){ let d=document.getElementById('travelDest').value.trim()||'Marrakech'; window.open('https://www.booking.com/searchresults.html?ss='+encodeURIComponent(d),'_blank'); }
-function openBolt(){ window.open('https://bolt.eu/','_blank'); }
-function openAirbnb(){ let d=document.getElementById('travelDest').value.trim()||'Marrakech'; window.open('https://www.airbnb.com/s/'+encodeURIComponent(d),'_blank'); }
-
-function checkOnline(){ document.getElementById('offlineBanner').style.display=navigator.onLine?'none':'block'; }
-window.addEventListener('online',checkOnline); window.addEventListener('offline',checkOnline); checkOnline();
-setInterval(()=>{ if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>{ localStorage.setItem('jawla_lastLat',p.coords.latitude); localStorage.setItem('jawla_lastLng',p.coords.longitude); }); },10000);
-function saveSafePlace(){ localStorage.setItem('jawla_safeLat',myLat); localStorage.setItem('jawla_safeLng',myLng); document.getElementById('savedPlaceInfo').innerHTML='✅ بلاصتك الآمنة تسجلات: '+myLat.toFixed(4)+' , '+myLng.toFixed(4); alert('✅ تسجلات'); }
-function showSavedMap(){ let lat=localStorage.getItem('jawla_safeLat')||localStorage.getItem('jawla_lastLat'); let lng=localStorage.getItem('jawla_safeLng')||localStorage.getItem('jawla_lastLng'); if(!lat) return alert('سجل بلاصتك الآمنة بعدا'); document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(parseFloat(lng)-0.05)+'%2C'+(parseFloat(lat)-0.05)+'%2C'+(parseFloat(lng)+0.05)+'%2C'+(parseFloat(lat)+0.05)+'&layer=mapnik&marker='+lat+'%2C'+lng; alert('🗺️ هادي الخريطة المسجلة - النقطة الحمرا هي بلاصتك'); }
+function openBolt(){ window.open('https://bolt.eu/','_blank'); } function openAirbnb(){ let d=document.getElementById('travelDest').value.trim()||'Marrakech'; window.open('https://www.airbnb.com/s/'+encodeURIComponent(d),'_blank'); }
+function checkOnline(){ document.getElementById('offlineBanner').style.display=navigator.onLine?'none':'block'; } window.addEventListener('online',checkOnline); window.addEventListener('offline',checkOnline); checkOnline();
+function saveSafePlace(){ localStorage.setItem('jawla_safeLat',myLat); localStorage.setItem('jawla_safeLng',myLng); document.getElementById('savedPlaceInfo').innerHTML='✅ تسجلات: '+myLat.toFixed(4)+' , '+myLng.toFixed(4); }
+function showSavedMap(){ let lat=localStorage.getItem('jawla_safeLat')||localStorage.getItem('jawla_lastLat'); let lng=localStorage.getItem('jawla_safeLng')||localStorage.getItem('jawla_lastLng'); if(!lat) return alert('سجل بلاصتك الآمنة بعدا'); document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(parseFloat(lng)-0.05)+'%2C'+(parseFloat(lat)-0.05)+'%2C'+(parseFloat(lng)+0.05)+'%2C'+(parseFloat(lat)+0.05)+'&layer=mapnik&marker='+lat+'%2C'+lng; }
 function sendSOS(){ let link='https://www.google.com/maps?q='+myLat+','+myLng; window.open('https://wa.me/?text='+encodeURIComponent('🆘 SOS JAWLA - أنا تالف - بلاصتي: '+link),'_blank'); }
-function callEmergency(){ if(confirm('عيط للبوليس 19 ولا الإسعاف 15؟')) window.location.href='tel:19'; }
-
-function openAdmin(){ let pin=localStorage.getItem('jawla_pin')||'1234'; let t=prompt('👑 دخل الكود السري:'); if(t===pin){ document.getElementById('adminPanel').style.display='block'; document.getElementById('keyInput').value=localStorage.getItem('jawla_key')||''; document.getElementById('newSiteName').value=siteName; document.getElementById('newSlogan').value=slogan; document.getElementById('prayCity').value=localStorage.getItem('jawla_prayCity')||'Rabat'; window.scrollTo(0,0); alert('✅ مرحبا بيك آدم - Admin كامل'); } else if(t!==null) alert('❌ الكود غالط'); }
-function logoutAdmin(){ document.getElementById('adminPanel').style.display='none'; }
-function changePin(){ let n=document.getElementById('newPin').value.trim(); if(n.length<4) return alert('الكود خاصو 4 على الأقل'); localStorage.setItem('jawla_pin',n); alert('✅ تبدل الكود: '+n); }
+function callEmergency(){ if(confirm('عيط للبوليس 19؟')) window.location.href='tel:19'; }
+function openAdmin(){ let pin=localStorage.getItem('jawla_pin')||'1234'; let t=prompt('👑 دخل الكود السري:'); if(t===pin){ isAdmin=true; renderGallery(); document.getElementById('adminPanel').style.display='block'; document.getElementById('keyInput').value=localStorage.getItem('jawla_key')||''; document.getElementById('newSiteName').value=siteName; document.getElementById('newSlogan').value=slogan; window.scrollTo(0,0); alert('✅ مرحبا بيك آدم - دابا نتا Admin - زر X بان ليك بوحدك'); } else if(t!==null) alert('❌ الكود غالط'); }
+function logoutAdmin(){ isAdmin=false; renderGallery(); document.getElementById('adminPanel').style.display='none'; }
+function changePin(){ let n=document.getElementById('newPin').value.trim(); if(n.length<4) return alert('الكود خاصو 4'); localStorage.setItem('jawla_pin',n); alert('✅ تبدل: '+n); }
 function saveSite(){ let n=document.getElementById('newSiteName').value.trim(); let s=document.getElementById('newSlogan').value.trim(); let ph=document.getElementById('newPhoto').value.trim(); if(n){ siteName=n; localStorage.setItem('jawla_site',n); document.getElementById('siteName').innerText=n; } if(s){ slogan=s; localStorage.setItem('jawla_slogan',s); document.getElementById('siteSlogan').innerText=s; } if(ph){ photos.push(ph); localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); } alert('✅ تحفظ'); }
-
-// 💱 صرف بجوج اتجاهات - من أي عملة لدرهم و العكس
 async function getRates(base){ try{ let r=await fetch('https://open.er-api.com/v6/latest/'+base); let d=await r.json(); return d.rates; }catch(e){ return {MAD:9.1,USD:1,EUR:0.92,GBP:0.79,CHF:0.88,CAD:1.38,AED:3.67,SAR:3.75,JPY:150}; } }
-async function convertMoney(){
-  let from=document.getElementById('fromCurr').value; let to=document.getElementById('toCurr').value; let amt=parseFloat(document.getElementById('madAmount').value)||0;
-  document.getElementById('convertResult').innerText='⏳ كنجيب الثمن ديال اليوم...';
-  let rates=await getRates(from);
-  let result=(amt*(rates[to]||0)).toFixed(2);
-  document.getElementById('convertResult').innerText='✅ '+amt+' '+from+' = '+result+' '+to;
-  // وريه تا العكس - شحال تساوي بدرهم
-  let rates2=await getRates(to);
-  let back=(amt*(rates2['MAD']||0)).toFixed(2);
-  let list=[['🇲🇦 درهم','MAD'],['🇺🇸 دولار','USD'],['🇪🇺 أورو','EUR'],['🇬🇧 جنيه','GBP'],['🇨🇭 فرنك','CHF'],['🇦🇪 إماراتي','AED'],['🇸🇦 سعودي','SAR'],['🇯🇵 ين','JPY']];
-  let ratesFrom=await getRates(from);
-  document.getElementById('currGrid').innerHTML=list.map(x=>`<div class="currBox">${x[0]}<br><b>${(amt*(ratesFrom[x[1]]||0)).toFixed(2)} ${x[1]}</b></div>`).join('');
-}
-convertMoney();
-function nearestExchange(){ window.open('https://www.google.com/maps/search/bureau+de+change+صرافة/@'+myLat+','+myLng+',15z','_blank'); }
-function nearestBank(){ window.open('https://www.google.com/maps/search/ATM+bank+بنك/@'+myLat+','+myLng+',15z','_blank'); }
+async function convertMoney(){ let from=document.getElementById('fromCurr').value; let to=document.getElementById('toCurr').value; let amt=parseFloat(document.getElementById('madAmount').value)||0; document.getElementById('convertResult').innerText='⏳...'; let rates=await getRates(from); document.getElementById('convertResult').innerText='✅ '+amt+' '+from+' = '+(amt*(rates[to]||0)).toFixed(2)+' '+to; let list=[['🇲🇦 درهم','MAD'],['🇺🇸 دولار','USD'],['🇪🇺 أورو','EUR'],['🇬🇧 جنيه','GBP'],['🇨🇭 فرنك','CHF'],['🇦🇪 إماراتي','AED'],['🇸🇦 سعودي','SAR'],['🇯🇵 ين','JPY']]; document.getElementById('currGrid').innerHTML=list.map(x=>`<div class="currBox">${x[0]}<br><b>${(amt*(rates[x[1]]||0)).toFixed(2)} ${x[1]}</b></div>`).join(''); } convertMoney();
+function nearestExchange(){ window.open('https://www.google.com/maps/search/bureau+de+change/@'+myLat+','+myLng+',15z','_blank'); }
+function nearestBank(){ window.open('https://www.google.com/maps/search/ATM+bank/@'+myLat+','+myLng+',15z','_blank'); }
 const LANGS={darija:{code:'ar-MA'},ar:{code:'ar-SA'},fr:{code:'fr-FR'},en:{code:'en-US'},es:{code:'es-ES'},de:{code:'de-DE'},ja:{code:'ja-JP'},pt:{code:'pt-PT'},ru:{code:'ru-RU'},it:{code:'it-IT'}};
 function curLang(){ return document.getElementById('langSel').value; }
 function saveKey(){ let k=document.getElementById('keyInput').value.trim().replace(/["'\s]/g,''); if(!k) return alert('لصق Key'); localStorage.setItem('jawla_key',k); alert('✅ تحفظ'); }
 async function callGemini(k,text){ const models=['gemini-3.5-flash-lite','gemini-3-flash-preview','gemini-2.5-flash-lite','gemini-2.0-flash']; let last=''; for(let m of models){ try{ let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:text}]}]})}); let d=await r.json(); if(r.ok) return d.candidates[0].content.parts[0].text; last=d.error?d.error.message:'error'; if(last.includes('API key')) throw new Error(last); }catch(e){ if(e.message.includes('API key')) throw e; last=e.message; } } throw new Error(last); }
-async function testAI(){ let k=document.getElementById('keyInput').value.trim().replace(/["'\s]/g,''); if(!k) return alert('لصق Key'); document.getElementById('testResult').innerText='⏳ كنجرب...'; try{ await callGemini(k,'قول سلام'); document.getElementById('testResult').innerText='✅ AI خدام!'; }catch(e){ document.getElementById('testResult').innerText='❌ '+e.message; } }
+async function testAI(){ let k=document.getElementById('keyInput').value.trim().replace(/["'\s]/g,''); if(!k) return alert('لصق Key'); document.getElementById('testResult').innerText='⏳...'; try{ await callGemini(k,'قول سلام'); document.getElementById('testResult').innerText='✅ AI خدام!'; }catch(e){ document.getElementById('testResult').innerText='❌ '+e.message; } }
 function getGPS(){ if(!navigator.geolocation) return alert('GPS ما خدامش'); navigator.geolocation.getCurrentPosition(p=>{ myLat=p.coords.latitude; myLng=p.coords.longitude; document.getElementById('gpsState').innerText='📍 GPS: ON'; document.getElementById('gpsInfo').innerHTML='📍 بلاصتك: '+myLat.toFixed(4)+' , '+myLng.toFixed(4); document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(myLng-0.05)+'%2C'+(myLat-0.05)+'%2C'+(myLng+0.05)+'%2C'+(myLat+0.05)+'&layer=mapnik&marker='+myLat+'%2C'+myLng; }); }
 function goWalk(){ let d=document.getElementById('dest').value.trim(); if(!d) return alert('كتب فين بغيتي تمشي'); window.open('https://www.google.com/maps/dir/'+myLat+','+myLng+'/'+encodeURIComponent(d)+'/data=!4m2!4m1!3e2','_blank'); }
 function startCompass(){ window.addEventListener('deviceorientation',e=>{ if(e.alpha!=null){ document.getElementById('needle').style.transform='rotate('+e.alpha+'deg)'; document.getElementById('deg').innerText=Math.round(360-e.alpha)+'°'; } }); alert('دور التيليفون'); }
 function addProg(){ let t=document.getElementById('progTime').value, txt=document.getElementById('progText').value.trim(); if(!txt) return alert('كتب شنو بغيتي تدير'); progs.push({t,txt}); document.getElementById('progList').innerHTML=progs.map(p=>`<div class="prog"><span>⏰ ${p.t} - ${p.txt}</span></div>`).join(''); let now=new Date(); let [h,m]=t.split(':'); let target=new Date(); target.setHours(h,m,0,0); let diff=target-now; if(diff>0) setTimeout(()=>{ alert('🔔 منبه: دابا وقت '+txt); },diff); alert('✅ المنبه تشعل مع '+t); }
 function addExpense(){ let name=document.getElementById('expenseName').value.trim()||'مصروف'; let amt=parseFloat(document.getElementById('expenseAmt').value)||0; exps.push({name,amt}); let total=parseFloat(document.getElementById('totalBudget').value)||0; let spent=exps.reduce((s,e)=>s+e.amt,0); document.getElementById('budgetInfo').innerText='💰 عندك: '+total+' | صرفتي: '+spent+' | بقا ليك: '+(total-spent)+' درهم'; document.getElementById('expList').innerHTML=exps.map(e=>`<div class="prog"><span>${e.name}</span><b>${e.amt} درهم</b></div>`).join(''); }
-async function askAI(){ let k=localStorage.getItem('jawla_key')||''; let q=document.getElementById('q').value.trim(); if(!q) return; if(!k) return alert('Admin مازال ما حطش Key'); let chat=document.getElementById('chat'); chat.innerHTML+=`<div class="msg me">${q}</div>`; document.getElementById('q').value=''; chat.innerHTML+=`<div class="msg" id="loading">⏳ AI كيكتب...</div>`; try{ let ans=await callGemini(k,'جاوب بلغة '+curLang()+' باختصار. السؤال: '+q); lastAnswer=ans; document.getElementById('loading').remove(); chat.innerHTML+=`<div class="msg">${ans}</div>`; speakLast(); }catch(e){ document.getElementById('loading').remove(); chat.innerHTML+=`<div class="msg">❌ ${e.message}</div>`; } }
-function speakLast(){ if(!lastAnswer) return; let u=new SpeechSynthesisUtterance(lastAnswer); u.lang=LANGS[curLang()].code; speechSynthesis.speak(u); }
+async function askAI(){ let k=localStorage.getItem('jawla_key')||''; let q=document.getElementById('q').value.trim(); if(!q) return; if(!k) return alert('Admin مازال ما حطش Key'); let chat=document.getElementById('chat'); chat.innerHTML+=`<div class="msg me">${q}</div>`; document.getElementById('q').value=''; chat.innerHTML+=`<div class="msg" id="loading">⏳ AI كيكتب...</div>`; try{ let ans=await callGemini(k,'جاوب بلغة '+curLang()+' باختصار. السؤال: '+q); lastAnswer=ans; document.getElementById('loading').remove(); chat.innerHTML+=`<div class="msg">${ans}<br><button class="purple" onclick="speakLast()" style="width:auto;padding:6px 12px;margin-top:6px">🔊 تكلم - سمع هاد الجواب</button></div>`; /* ما كيهضرش بوحدو - حتى تورك */ }catch(e){ document.getElementById('loading').remove(); chat.innerHTML+=`<div class="msg">❌ ${e.message}</div>`; } }
+function speakLast(){ if(!lastAnswer) return alert('حتى جواب مازال - سول بعدا'); let u=new SpeechSynthesisUtterance(lastAnswer); u.lang=LANGS[curLang()].code; speechSynthesis.cancel(); speechSynthesis.speak(u); }
 function listenVoice(){ let SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return alert('استعمل Chrome'); let r=new SR(); r.lang=LANGS[curLang()].code; r.onresult=e=>{ document.getElementById('q').value=e.results[0][0].transcript; askAI(); }; r.start(); }
 </script>
 </body>
