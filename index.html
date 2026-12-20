@@ -3,104 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JAWLA - جولة | AI حقيقي</title>
+<title>JAWLA - جولة | GPS + AI</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0f172a;color:#fff;padding:15px}
-.card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
-input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin:8px 0;font-size:15px}
-button{width:100%;padding:13px;border:none;border-radius:10px;background:#22c55e;color:#000;font-weight:bold;font-size:16px;cursor:pointer;margin-top:6px}
-button.blue{background:#3b82f6;color:#fff}
-#chat{background:#0f172a;border-radius:10px;padding:12px;min-height:180px;max-height:350px;overflow:auto;text-align:right}
-.msg{margin:8px 0;padding:10px;border-radius:10px;background:#334155}
+body{margin:0;background:#0f172a;color:#fff;padding:12px;padding-bottom:90px}
+.card{background:#1e293b;border-radius:16px;padding:14px;margin-bottom:12px}
+input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin:6px 0;font-size:14px}
+button{padding:12px;border:none;border-radius:10px;background:#22c55e;color:#000;font-weight:bold;cursor:pointer;margin:4px 0;width:100%}
+button.blue{background:#3b82f6;color:#fff} button.orange{background:#f59e0b} button.purple{background:#a855f7;color:#fff} button.red{background:#ef4444;color:#fff}
+.row{display:flex;gap:8px} .row button{flex:1}
+#chat{background:#0f172a;border-radius:10px;padding:10px;min-height:140px;max-height:280px;overflow:auto}
+.msg{margin:7px 0;padding:9px;border-radius:10px;background:#334155}
 .msg.me{background:#2563eb}
+#compass{width:110px;height:110px;border-radius:50%;background:#0f172a;border:4px solid #f59e0b;margin:10px auto;position:relative;text-align:center}
+#needle{font-size:42px;position:absolute;top:18px;left:0;right:0;transition:transform .2s}
+.mapbox{border-radius:12px;overflow:hidden}
+.mapbox iframe{width:100%;height:260px;border:0}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.badge{background:#22c55e;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 small{color:#94a3b8}
+.prog{display:flex;justify-content:space-between;background:#0f172a;padding:9px;border-radius:10px;margin:5px 0}
 </style>
 </head>
 <body>
 
-<h2 style="text-align:center">🌍 JAWLA - جولة</h2>
-<p style="text-align:center"><small>AI حقيقي - Gemini - كيخدم مع AQ.</small></p>
+<div class="topbar"><h2>🌍 JAWLA</h2><span class="badge" id="gpsState">📍 GPS: OFF</span></div>
+
+<select id="langSel" onchange="changeLang()">
+<option value="darija">🇲🇦 دارجة</option>
+<option value="ar">🇸🇦 عربية</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="en">🇺🇸 English</option>
+<option value="es">🇪🇸 Español</option>
+<option value="de">🇩🇪 Deutsch</option>
+<option value="ja">🇯🇵 日本語</option>
+<option value="pt">🇵🇹 Português</option>
+<option value="ru">🇷🇺 Русский</option>
+<option value="it">🇮🇹 Italiano</option>
+</select>
 
 <div class="card">
-<b>🔑 ربط AI الحقيقي</b><br>
-<small>لصق الـ Key اللي كيبدا بـ AQ.</small>
-<input id="keyInput" type="password" placeholder="لصق الـ Key هنا...">
-<button onclick="saveKey()">حفظ الـ Key ✅</button>
-<button class="blue" onclick="testAI()">جرب AI 🧪</button>
+<b id="t_key">🔑 ربط AI الحقيقي</b>
+<input id="keyInput" type="password" placeholder="AQ. ...">
+<div class="row"><button onclick="saveKey()">حفظ ✅</button><button class="blue" onclick="testAI()">جرب AI 🧪</button></div>
 <p id="testResult"></p>
 </div>
 
 <div class="card">
-<b>💬 سول AI على أي بلاصة فالمغرب</b>
-<div id="chat"><div class="msg">أنا AI ديال جولة 🌍 سولني على مراكش، شفشاون، أكادير...</div></div>
+<b id="t_gps">📍 GPS - فين بغيتي تمشي؟</b>
+<input id="dest" placeholder="مثلا: جامع الفنا مراكش">
+<div class="row"><button class="orange" onclick="getGPS()">جيب بلاصتي 📍</button><button class="blue" onclick="goWalk()">🚶‍♂️ ديني مشيا</button></div>
+<p id="gpsInfo"><small>ورك جيب بلاصتي باش نعرفو فين نتا</small></p>
+<div class="mapbox"><iframe id="mapFrame" src="https://www.openstreetmap.org/export/embed.html?bbox=-7.65%2C33.55%2C-7.45%2C33.65&layer=mapnik&marker=33.5731%2C-7.5898"></iframe></div>
+</div>
+
+<div class="card">
+<b>🧭 بوصلة</b>
+<div id="compass"><div id="needle">🧭</div><div style="margin-top:78px" id="deg">0° - شمال</div></div>
+<button class="orange" onclick="startCompass()">شعل البوصلة 🧭</button>
+</div>
+
+<div class="card">
+<b id="t_prog">⏰ برنامج اليوم + منبه</b>
+<input type="time" id="progTime" value="09:00">
+<input id="progText" placeholder="مثلا: نمشي لجامع الفنا">
+<button class="purple" onclick="addProg()">زيد للبرنامج + منبه 🔔</button>
+<div id="progList"></div>
+</div>
+
+<div class="card">
+<b id="t_budget">💰 ميزانية الرحلة</b>
+<input id="totalBudget" type="number" placeholder="شحال عندك؟ مثلا 1000 درهم">
+<input id="expenseName" placeholder="شنو صرفتي؟ مثلا طاكسي">
+<input id="expenseAmt" type="number" placeholder="شحال؟ مثلا 50">
+<button onclick="addExpense()">زيد مصروف ➕</button>
+<p id="budgetInfo" style="font-weight:bold">💰 بقا ليك: 0 درهم</p>
+<div id="expList"></div>
+</div>
+
+<div class="card">
+<b id="t_ai">💬 سول AI - كيهضر معاك</b>
+<div id="chat"><div class="msg">أنا AI ديال جولة 🌍 سولني بصوتك ولا كتابة - على أي بلاصة فالمغرب</div></div>
 <textarea id="q" rows="2" placeholder="مثلا: عطيني برنامج 2 أيام فمراكش..."></textarea>
-<button onclick="askAI()">سيفط لـ AI 🚀</button>
+<div class="row"><button onclick="askAI()">سيفط 🚀</button><button class="orange" onclick="listenVoice()">🎤 هضر معايا</button><button class="purple" onclick="speakLast()">🔊 سمع الجواب</button></div>
 </div>
 
 <script>
-let savedKey = localStorage.getItem('jawla_key') || '';
-if(savedKey){ document.getElementById('keyInput').value = savedKey; }
+let myLat=33.5731, myLng=-7.5898, lastAnswer='', progs=[], exps=[];
+let savedKey=localStorage.getItem('jawla_key')||'';
+if(savedKey) document.getElementById('keyInput').value=savedKey;
+let savedBudget=localStorage.getItem('jawla_budget')||'';
+if(savedBudget) document.getElementById('totalBudget').value=savedBudget;
 
-function saveKey(){
-  let k = document.getElementById('keyInput').value.trim();
-  if(!k){ alert('لصق الـ Key بعدا'); return; }
-  k = k.replace(/["'\s]/g,'');
-  localStorage.setItem('jawla_key', k);
-  savedKey = k;
-  document.getElementById('keyInput').value = k;
-  alert('✅ تحفظ - دابا ورك جرب AI');
-}
+const LANGS={darija:{code:'ar-MA'},ar:{code:'ar-SA'},fr:{code:'fr-FR'},en:{code:'en-US'},es:{code:'es-ES'},de:{code:'de-DE'},ja:{code:'ja-JP'},pt:{code:'pt-PT'},ru:{code:'ru-RU'},it:{code:'it-IT'}};
+function curLang(){ return document.getElementById('langSel').value; }
+function changeLang(){ let l=curLang(); document.documentElement.lang=l; alert('✅ تبدلات اللغة: '+l); }
 
-async function testAI(){
-  let k = document.getElementById('keyInput').value.trim().replace(/["'\s]/g,'');
-  if(!k){ alert('لصق الـ Key بعدا'); return; }
-  document.getElementById('testResult').innerText = '⏳ كنجرب...';
-  try{
-    let res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','x-goog-api-key':k},
-      body: JSON.stringify({contents:[{parts:[{text:'قول سلام'}]}]})
-    });
-    let data = await res.json();
-    if(!res.ok){
-      throw new Error(data.error ? data.error.message : 'Key غالط');
-    }
-    document.getElementById('testResult').innerText = '✅ AI خدام! صافي ساليتي';
-    document.getElementById('testResult').style.color = '#22c55e';
-  }catch(e){
-    document.getElementById('testResult').innerText = '❌ ' + e.message;
-    document.getElementById('testResult').style.color = '#ef4444';
-  }
+function saveKey(){ let k=document.getElementById('keyInput').value.trim().replace(/["'\s]/g,''); if(!k) return alert('لصق Key'); localStorage.setItem('jawla_key',k); alert('✅ تحفظ'); }
+async function callGemini(k,text){
+  const models=['gemini-3.5-flash-lite','gemini-3-flash-preview','gemini-2.5-flash-lite','gemini-2.0-flash'];
+  let last='';
+  for(let m of models){
+    try{
+      let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:text}]}]})});
+      let d=await r.json(); if(r.ok) return d.candidates[0].content.parts[0].text;
+      last=d.error?d.error.message:'error'; if(last.includes('API key')) throw new Error(last);
+    }catch(e){ if(e.message.includes('API key')) throw e; last=e.message; }
+  } throw new Error(last);
 }
+async function testAI(){ let k=document.getElementById('keyInput').value.trim().replace(/["'\s]/g,''); if(!k) return alert('لصق Key'); document.getElementById('testResult').innerText='⏳ كنجرب...'; try{ await callGemini(k,'قول سلام'); document.getElementById('testResult').innerText='✅ AI خدام!'; document.getElementById('testResult').style.color='#22c55e'; }catch(e){ document.getElementById('testResult').innerText='❌ '+e.message; } }
 
-async function askAI(){
-  let k = localStorage.getItem('jawla_key') || '';
-  let q = document.getElementById('q').value.trim();
-  if(!q) return;
-  if(!k){ alert('لصق الـ Key بعدا وحفظو'); return; }
-  let chat = document.getElementById('chat');
-  chat.innerHTML += `<div class="msg me">${q}</div>`;
-  document.getElementById('q').value = '';
-  chat.innerHTML += `<div class="msg" id="loading">⏳ AI كيكتب...</div>`;
-  chat.scrollTop = chat.scrollHeight;
-  try{
-    let res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','x-goog-api-key':k},
-      body: JSON.stringify({contents:[{parts:[{text:'جاوب بالدارجة المغربية باختصار. السؤال: '+q}]}]})
-    });
-    let data = await res.json();
-    if(!res.ok) throw new Error(data.error ? data.error.message : 'Key غالط');
-    let ans = data.candidates[0].content.parts[0].text;
-    document.getElementById('loading').remove();
-    chat.innerHTML += `<div class="msg">${ans}</div>`;
-  }catch(e){
-    document.getElementById('loading').remove();
-    chat.innerHTML += `<div class="msg">❌ ${e.message} - تأكد من الـ Key</div>`;
-  }
-  chat.scrollTop = chat.scrollHeight;
-}
+function getGPS(){ if(!navigator.geolocation) return alert('GPS ما خدامش فهاد التيليفون'); navigator.geolocation.getCurrentPosition(p=>{ myLat=p.coords.latitude; myLng=p.coords.longitude; document.getElementById('gpsState').innerText='📍 GPS: ON'; document.getElementById('gpsInfo').innerHTML='📍 بلاصتك: '+myLat.toFixed(4)+' , '+myLng.toFixed(4); document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(myLng-0.05)+'%2C'+(myLat-0.05)+'%2C'+(myLng+0.05)+'%2C'+(myLat+0.05)+'&layer=mapnik&marker='+myLat+'%2C'+myLng; },()=>alert('عطي الإذن ديال GPS')); }
+function goWalk(){ let d=document.getElementById('dest').value.trim(); if(!d) return alert('كتب فين بغيتي تمشي'); window.open('https://www.google.com/maps/dir/'+myLat+','+myLng+'/'+encodeURIComponent(d)+'/data=!4m2!4m1!3e2','_blank'); }
+
+function startCompass(){ if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){ DeviceOrientationEvent.requestPermission().then(()=>{ window.addEventListener('deviceorientation',e=>{ if(e.alpha!=null){ document.getElementById('needle').style.transform='rotate('+e.alpha+'deg)'; document.getElementById('deg').innerText=Math.round(360-e.alpha)+'°'; } }); }); } else { window.addEventListener('deviceorientation',e=>{ if(e.alpha!=null){ document.getElementById('needle').style.transform='rotate('+e.alpha+'deg)'; document.getElementById('deg').innerText=Math.round(360-e.alpha)+'°'; } }); alert('دور التيليفون - البوصلة غادي تدور'); } }
+
+function addProg(){ let t=document.getElementById('progTime').value, txt=document.getElementById('progText').value.trim(); if(!txt) return alert('كتب شنو بغيتي تدير'); progs.push({t,txt}); renderProg(); let now=new Date(); let [h,m]=t.split(':'); let target=new Date(); target.setHours(h,m,0,0); let diff=target-now; if(diff>0){ setTimeout(()=>{ alert('🔔 منبه جولة: دابا وقت '+txt); if('speechSynthesis' in window){ let u=new SpeechSynthesisUtterance('دابا وقت '+txt); u.lang='ar-MA'; speechSynthesis.speak(u); } },diff); alert('✅ المنبه تشعل - غادي نعيط ليك مع '+t); } }
+function renderProg(){ document.getElementById('progList').innerHTML=progs.map((p,i)=>`<div class="prog"><span>⏰ ${p.t} - ${p.txt}</span><button style="width:auto;padding:5px 10px" class="red" onclick="progs.splice(${i},1);renderProg()">X</button></div>`).join(''); }
+
+function addExpense(){ let name=document.getElementById('expenseName').value.trim()||'مصروف'; let amt=parseFloat(document.getElementById('expenseAmt').value)||0; let total=parseFloat(document.getElementById('totalBudget').value)||0; localStorage.setItem('jawla_budget',total); exps.push({name,amt}); renderBudget(); document.getElementById('expenseName').value=''; document.getElementById('expenseAmt').value=''; }
+function renderBudget(){ let total=parseFloat(document.getElementById('totalBudget').value)||0; let spent=exps.reduce((s,e)=>s+e.amt,0); let left=total-spent; document.getElementById('budgetInfo').innerText='💰 عندك: '+total+' | صرفتي: '+spent+' | بقا ليك: '+left+' درهم'; document.getElementById('budgetInfo').style.color=left<0?'#ef4444':'#22c55e'; document.getElementById('expList').innerHTML=exps.map(e=>`<div class="prog"><span>${e.name}</span><b>${e.amt} درهم</b></div>`).join(''); }
+document.getElementById('totalBudget').addEventListener('input',renderBudget);
+
+async function askAI(){ let k=localStorage.getItem('jawla_key')||''; let q=document.getElementById('q').value.trim(); if(!q) return; if(!k) return alert('لصق Key بعدا'); let chat=document.getElementById('chat'); chat.innerHTML+=`<div class="msg me">${q}</div>`; document.getElementById('q').value=''; chat.innerHTML+=`<div class="msg" id="loading">⏳ AI كيكتب...</div>`; try{ let lang=curLang(); let ans=await callGemini(k,'جاوب بلغة '+lang+' باختصار. السؤال: '+q); lastAnswer=ans; document.getElementById('loading').remove(); chat.innerHTML+=`<div class="msg">${ans}</div>`; speakLast(); }catch(e){ document.getElementById('loading').remove(); chat.innerHTML+=`<div class="msg">❌ ${e.message}</div>`; } chat.scrollTop=chat.scrollHeight; }
+function speakLast(){ if(!lastAnswer) return alert('حتى جواب مازال'); let u=new SpeechSynthesisUtterance(lastAnswer); u.lang=LANGS[curLang()].code; speechSynthesis.speak(u); }
+function listenVoice(){ let SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return alert('المتصفح ما كيدعمش الصوت - استعمل Chrome'); let r=new SR(); r.lang=LANGS[curLang()].code; r.onresult=e=>{ document.getElementById('q').value=e.results[0][0].transcript; askAI(); }; r.start(); }
 </script>
 </body>
 </html>
