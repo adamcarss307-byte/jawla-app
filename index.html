@@ -6,145 +6,142 @@
 <title id="pageTitle">JAWLA - جولة</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0f172a;color:#fff;padding:12px;padding-bottom:90px}
+body{margin:0;background:#0f172a;color:#fff;padding:12px;padding-bottom:100px}
 .card{background:#1e293b;border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid #334155}
 input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin:6px 0;font-size:14px}
 button{padding:12px;border:none;border-radius:10px;background:#22c55e;color:#000;font-weight:bold;cursor:pointer;margin:4px 0;width:100%}
-button.blue{background:#3b82f6;color:#fff} button.orange{background:#f59e0b} button.purple{background:#a855f7;color:#fff} button.red{background:#ef4444;color:#fff} button.gold{background:linear-gradient(45deg,#f59e0b,#fbbf24);color:#000}
+button.blue{background:#3b82f6;color:#fff} button.orange{background:#f59e0b} button.purple{background:#a855f7;color:#fff} button.red{background:#ef4444;color:#fff} button.gold{background:linear-gradient(45deg,#f59e0b,#fbbf24);color:#000} button.teal{background:#14b8a6;color:#fff}
 .row{display:flex;gap:8px} .row button{flex:1}
 #chat{background:#0f172a;border-radius:10px;padding:10px;min-height:140px;max-height:280px;overflow:auto}
-.msg{margin:7px 0;padding:9px;border-radius:10px;background:#334155}
-.msg.me{background:#2563eb}
-#compass{width:110px;height:110px;border-radius:50%;background:#0f172a;border:4px solid #f59e0b;margin:10px auto;position:relative}
-#needle{font-size:42px;position:absolute;top:18px;left:0;right:0}
+.msg{margin:7px 0;padding:9px;border-radius:10px;background:#334155} .msg.me{background:#2563eb}
+#compass{width:110px;height:110px;border-radius:50%;background:#0f172a;border:4px solid #f59e0b;margin:10px auto;position:relative} #needle{font-size:42px;position:absolute;top:18px;left:0;right:0}
 .mapbox{border-radius:12px;overflow:hidden} .mapbox iframe{width:100%;height:260px;border:0}
 .topbar{display:flex;justify-content:space-between;align-items:center}
 .badge{background:#22c55e;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.gallery{display:flex;gap:8px;overflow-x:auto;padding:5px 0} .gallery img{width:150px;height:110px;object-fit:cover;border-radius:12px}
-.hero{border-radius:16px;overflow:hidden;margin-bottom:12px;position:relative}
-.hero img{width:100%;height:180px;object-fit:cover;display:block}
-.hero h1{position:absolute;bottom:10px;right:14px;margin:0;text-shadow:0 2px 10px #000;font-size:28px}
+.gallery{display:flex;gap:8px;overflow-x:auto} .gallery img{width:150px;height:110px;object-fit:cover;border-radius:12px}
+.hero{border-radius:16px;overflow:hidden;margin-bottom:12px;position:relative} .hero img{width:100%;height:180px;object-fit:cover;display:block} .hero h1{position:absolute;bottom:10px;right:14px;margin:0;text-shadow:0 2px 10px #000;font-size:28px}
 .prog{display:flex;justify-content:space-between;background:#0f172a;padding:9px;border-radius:10px;margin:5px 0}
-small{color:#94a3b8}
-#adminPanel{display:none}
-.adminBtn{position:fixed;bottom:12px;left:12px;width:44px;height:44px;border-radius:50%;background:#334155;font-size:20px;z-index:99;padding:0}
+.currGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px} .currBox{background:#0f172a;padding:10px;border-radius:10px;text-align:center;border:1px solid #334155} .currBox b{font-size:17px;color:#22c55e}
+#offlineBanner{display:none;background:#ef4444;color:#fff;text-align:center;padding:12px;border-radius:12px;margin-bottom:12px;font-weight:bold;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.6}}
+#sosBanner{display:none;background:#f59e0b;color:#000;text-align:center;padding:10px;border-radius:12px;margin-bottom:12px;font-weight:bold}
+small{color:#94a3b8} #adminPanel{display:none} .adminBtn{position:fixed;bottom:12px;left:12px;width:44px;height:44px;border-radius:50%;background:#334155;font-size:20px;z-index:99;padding:0}
+.sosBtn{position:fixed;bottom:12px;right:12px;width:64px;height:64px;border-radius:50%;background:#ef4444;color:#fff;font-size:26px;z-index:99;padding:0;border:3px solid #fff;animation:blink 1.2s infinite}
 </style>
 </head>
 <body>
 
-<div class="hero">
-<img id="heroImg" src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80">
-<h1 id="siteName">🌍 JAWLA - جولة</h1>
-</div>
+<div id="offlineBanner">⚠️ ⛔ خطر - تقطعات الكونكسيون - ما عندكش انترنت - ورك على الخريطة المسجلة لتحت باش ترجع</div>
+<div id="sosBanner">🆘 تم إرسال بلاصتك - صاحبك غادي يجي عندك</div>
 
+<div class="hero"><img id="heroImg" src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80"><h1 id="siteName">🌍 JAWLA - جولة</h1></div>
 <div class="topbar"><span>✨ <b id="siteSlogan">اكتشف المغرب بذكاء</b></span><span class="badge" id="gpsState">📍 GPS: OFF</span></div>
-
 <div class="gallery" id="gallery"></div>
 
-<select id="langSel">
-<option value="darija">🇲🇦 دارجة</option><option value="ar">🇸🇦 عربية</option><option value="fr">🇫🇷 Français</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="ja">🇯🇵 日本語</option><option value="pt">🇵🇹 Português</option><option value="ru">🇷🇺 Русский</option><option value="it">🇮🇹 Italiano</option>
+<!-- 🌍 ترجمة الموقع كامل -->
+<label data-i18n="chooseLang">🌍 بدل لغة الموقع كامل:</label>
+<select id="langSel" onchange="changeLangFull()">
+<option value="darija">🇲🇦 دارجة - Darija</option><option value="ar">🇸🇦 العربية</option><option value="fr">🇫🇷 Français</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="ja">🇯🇵 日本語</option><option value="pt">🇵🇹 Português</option><option value="ru">🇷🇺 Русский</option><option value="it">🇮🇹 Italiano</option>
 </select>
 
-<!-- ADMIN PANEL - غي نتا كتشوفو -->
 <div class="card" id="adminPanel" style="border:2px solid #f59e0b">
-<b>👑 لوحة المدير - Admin - غي نتا</b><br><small>هنا كتحكم فكلشي - الناس ما كيشوفوهاش</small>
-<input id="newSiteName" placeholder="سمية جديدة للموقع - مثلا JAWLA PRO">
-<input id="newSlogan" placeholder="شعار جديد - مثلا اكتشف المغرب">
-<input id="newHero" placeholder="رابط تصويرة الغلاف - لصق ليان هنا">
-<input id="newPhoto" placeholder="زيد تصويرة - لصق ليان ديالها هنا">
-<button class="gold" onclick="saveSite()">حفظ التغييرات 💾</button>
-<hr>
-<b>🔑 AI Key - سري - غي عندك نتا</b>
-<input id="keyInput" type="password" placeholder="AQ. ...">
-<button onclick="saveKey()">حفظ الـ Key ✅</button>
-<button class="blue" onclick="testAI()">جرب AI 🧪</button><p id="testResult"></p>
-<hr>
-<b>🔐 بدل الكود السري</b>
-<input id="newPin" type="password" placeholder="كود جديد - مثلا 9999">
-<button class="red" onclick="changePin()">بدل الكود 🔐</button>
-<button onclick="logoutAdmin()">خرج من Admin 🚪</button>
+<b>👑 لوحة المدير - Admin</b>
+<input id="newSiteName" placeholder="سمية جديدة">
+<input id="newSlogan" placeholder="شعار جديد">
+<input id="newHero" placeholder="رابط تصويرة الغلاف">
+<input id="newPhoto" placeholder="زيد تصويرة">
+<button class="gold" onclick="saveSite()">حفظ التغييرات 💾</button><hr>
+<b>🔑 AI Key - سري</b><input id="keyInput" type="password" placeholder="AQ. ...">
+<button onclick="saveKey()">حفظ الـ Key ✅</button><button class="blue" onclick="testAI()">جرب AI 🧪</button><p id="testResult"></p><hr>
+<b>🔐 بدل الكود السري</b><input id="newPin" type="password" placeholder="كود جديد"><button class="red" onclick="changePin()">بدل الكود 🔐</button><button onclick="logoutAdmin()">خرج من Admin 🚪</button>
+</div>
+
+<!-- 🆘 أمان + خريطة مسجلة -->
+<div class="card" style="border:2px solid #ef4444">
+<b data-i18n="safety">🆘 أمان - إلا تلف / تقطعات الكونكسيون</b>
+<p><small data-i18n="safetyDesc">سجل بلاصتك دابا - واخا تقطع الانترنت - غادي تبقى عندك الخريطة و طريق الرجوع</small></p>
+<div class="row"><button class="red" onclick="saveSafePlace()">📍 سجل بلاصتي الآمنة</button><button class="orange" onclick="showSavedMap()">🗺️ وريني الخريطة المسجلة</button></div>
+<p id="savedPlaceInfo"><small data-i18n="noSaved">مازال ما سجلتي حتى بلاصة آمنة</small></p>
+<button class="red" onclick="sendSOS()">🆘 صيفط بلاصتي لصاحبي - SOS</button>
+<button class="blue" onclick="callEmergency()">📞 عيط للبوليس / الإسعاف - 19 / 15</button>
+</div>
+
+<div class="card" style="border:2px solid #14b8a6">
+<b data-i18n="currency">💰 محول العملات - من درهم</b>
+<input id="madAmount" type="number" value="1000" placeholder="شحال عندك بالدرهم؟">
+<button class="teal" onclick="convertMoney()" data-i18n="convertBtn">حول دابا 💱</button>
+<p id="convertResult" style="font-weight:bold;text-align:center">1000 درهم = ...</p>
+<div class="currGrid" id="currGrid"></div>
+<div class="row"><button class="orange" onclick="nearestExchange()" data-i18n="exchange">🏦 أقرب صرافة ليك</button><button class="blue" onclick="nearestBank()" data-i18n="bank">🏧 أقرب بنكة</button></div>
 </div>
 
 <div class="card">
-<b>📍 GPS - فين بغيتي تمشي؟</b>
+<b data-i18n="gpsTitle">📍 GPS - فين بغيتي تمشي؟</b>
 <input id="dest" placeholder="مثلا: جامع الفنا مراكش">
-<div class="row"><button class="orange" onclick="getGPS()">جيب بلاصتي 📍</button><button class="blue" onclick="goWalk()">🚶‍♂️ ديني مشيا</button></div>
+<div class="row"><button class="orange" onclick="getGPS()" data-i18n="myPlace">جيب بلاصتي 📍</button><button class="blue" onclick="goWalk()" data-i18n="walk">🚶‍♂️ ديني مشيا</button></div>
 <p id="gpsInfo"><small>ورك جيب بلاصتي</small></p>
 <div class="mapbox"><iframe id="mapFrame" src="https://www.openstreetmap.org/export/embed.html?bbox=-7.65%2C33.55%2C-7.45%2C33.65&layer=mapnik&marker=33.5731%2C-7.5898"></iframe></div>
 </div>
 
-<div class="card">
-<b>🧭 بوصلة</b>
-<div id="compass"><div id="needle">🧭</div><div style="margin-top:78px;text-align:center" id="deg">0°</div></div>
-<button class="orange" onclick="startCompass()">شعل البوصلة 🧭</button>
-</div>
-
-<div class="card">
-<b>⏰ برنامج اليوم + منبه</b>
-<input type="time" id="progTime" value="09:00">
-<input id="progText" placeholder="مثلا: نمشي لجامع الفنا">
-<button class="purple" onclick="addProg()">زيد للبرنامج + منبه 🔔</button>
-<div id="progList"></div>
-</div>
-
-<div class="card">
-<b>💰 ميزانية الرحلة</b>
-<input id="totalBudget" type="number" placeholder="شحال عندك؟ مثلا 1000">
-<input id="expenseName" placeholder="شنو صرفتي؟">
-<input id="expenseAmt" type="number" placeholder="شحال؟">
-<button onclick="addExpense()">زيد مصروف ➕</button>
-<p id="budgetInfo" style="font-weight:bold">💰 بقا ليك: 0 درهم</p>
-<div id="expList"></div>
-</div>
-
-<div class="card">
-<b>💬 سول AI - كيهضر معاك</b>
-<div id="chat"><div class="msg">أنا AI ديال جولة 🌍 سولني على أي بلاصة فالمغرب</div></div>
-<textarea id="q" rows="2" placeholder="مثلا: عطيني برنامج 2 أيام فمراكش..."></textarea>
-<div class="row"><button onclick="askAI()">سيفط 🚀</button><button class="orange" onclick="listenVoice()">🎤 هضر</button><button class="purple" onclick="speakLast()">🔊 سمع</button></div>
-</div>
+<div class="card"><b>🧭 <span data-i18n="compass">بوصلة</span></b><div id="compass"><div id="needle">🧭</div><div style="margin-top:78px;text-align:center" id="deg">0°</div></div><button class="orange" onclick="startCompass()" data-i18n="compassBtn">شعل البوصلة 🧭</button></div>
+<div class="card"><b data-i18n="prog">⏰ برنامج اليوم + منبه</b><input type="time" id="progTime" value="09:00"><input id="progText" placeholder="مثلا: نمشي لجامع الفنا"><button class="purple" onclick="addProg()" data-i18n="progBtn">زيد للبرنامج + منبه 🔔</button><div id="progList"></div></div>
+<div class="card"><b data-i18n="budget">💰 ميزانية الرحلة</b><input id="totalBudget" type="number" placeholder="شحال عندك؟"><input id="expenseName" placeholder="شنو صرفتي؟"><input id="expenseAmt" type="number" placeholder="شحال؟"><button onclick="addExpense()" data-i18n="expenseBtn">زيد مصروف ➕</button><p id="budgetInfo" style="font-weight:bold">💰 بقا ليك: 0 درهم</p><div id="expList"></div></div>
+<div class="card"><b data-i18n="aiTitle">💬 سول AI</b><div id="chat"><div class="msg">أنا AI ديال جولة 🌍 سولني على أي بلاصة فالمغرب</div></div><textarea id="q" rows="2" placeholder="مثلا: عطيني برنامج 2 أيام فمراكش..."></textarea><div class="row"><button onclick="askAI()" data-i18n="send">سيفط 🚀</button><button class="orange" onclick="listenVoice()">🎤 هضر</button><button class="purple" onclick="speakLast()">🔊 سمع</button></div></div>
 
 <button class="adminBtn" onclick="openAdmin()">⚙️</button>
+<button class="sosBtn" onclick="sendSOS()">🆘</button>
 
 <script>
-let myLat=33.5731, myLng=-7.5898, lastAnswer='', progs=[], exps=[];
-let photos = JSON.parse(localStorage.getItem('jawla_photos')||'["https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80","https://images.unsplash.com/photo-1553342385-111fd6bc6ab3?w=800&q=80","https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=800&q=80"]');
-let siteName = localStorage.getItem('jawla_site')||'🌍 JAWLA - جولة';
-let slogan = localStorage.getItem('jawla_slogan')||'اكتشف المغرب بذكاء';
-let hero = localStorage.getItem('jawla_hero')||photos[0];
+let myLat=33.5731, myLng=-7.5898, lastAnswer='', progs=[], exps=[], rates=null;
+let photos=JSON.parse(localStorage.getItem('jawla_photos')||'["https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80","https://images.unsplash.com/photo-1553342385-111fd6bc6ab3?w=800&q=80","https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=800&q=80"]');
+let siteName=localStorage.getItem('jawla_site')||'🌍 JAWLA - جولة'; let slogan=localStorage.getItem('jawla_slogan')||'اكتشف المغرب بذكاء'; let hero=localStorage.getItem('jawla_hero')||photos[0];
 document.getElementById('siteName').innerText=siteName; document.getElementById('siteSlogan').innerText=slogan; document.getElementById('heroImg').src=hero;
-function renderGallery(){ document.getElementById('gallery').innerHTML=photos.map(p=>`<img src="${p}" onclick="document.getElementById('heroImg').src='${p}'">`).join(''); }
-renderGallery();
+function renderGallery(){ document.getElementById('gallery').innerHTML=photos.map(p=>`<img src="${p}" onclick="document.getElementById('heroImg').src='${p}'">`).join(''); } renderGallery();
 
-function openAdmin(){
-  let pin = localStorage.getItem('jawla_pin')||'1234';
-  let tryPin = prompt('👑 دخل الكود السري ديال Admin:');
-  if(tryPin===pin){ document.getElementById('adminPanel').style.display='block'; document.getElementById('keyInput').value=localStorage.getItem('jawla_key')||''; document.getElementById('newSiteName').value=siteName; document.getElementById('newSlogan').value=slogan; window.scrollTo(0,0); alert('✅ مرحبا بيك آدم - Admin'); }
-  else if(tryPin!==null) alert('❌ الكود غالط');
-}
+// 🌍 ترجمة الموقع كامل - 10 لغات
+const TR={
+darija:{chooseLang:'🌍 بدل لغة الموقع كامل:',safety:'🆘 أمان - إلا تلف / تقطعات الكونكسيون',safetyDesc:'سجل بلاصتك دابا - واخا تقطع الانترنت - غادي تبقى عندك الخريطة و طريق الرجوع',noSaved:'مازال ما سجلتي حتى بلاصة آمنة',currency:'💰 محول العملات - من درهم',convertBtn:'حول دابا 💱',exchange:'🏦 أقرب صرافة ليك',bank:'🏧 أقرب بنكة',gpsTitle:'📍 GPS - فين بغيتي تمشي؟',myPlace:'جيب بلاصتي 📍',walk:'🚶‍♂️ ديني مشيا',compass:'بوصلة',compassBtn:'شعل البوصلة 🧭',prog:'⏰ برنامج اليوم + منبه',progBtn:'زيد للبرنامج + منبه 🔔',budget:'💰 ميزانية الرحلة',expenseBtn:'زيد مصروف ➕',aiTitle:'💬 سول AI',send:'سيفط 🚀'},
+ar:{chooseLang:'🌍 تغيير لغة الموقع بالكامل:',safety:'🆘 أمان - إذا ضعت / انقطع الاتصال',safetyDesc:'سجل مكانك الآن - حتى بدون انترنت ستبقى الخريطة وطريق العودة',noSaved:'لم تسجل أي مكان آمن بعد',currency:'💰 محول العملات - من الدرهم',convertBtn:'حول الآن 💱',exchange:'🏦 أقرب صرافة لك',bank:'🏧 أقرب بنك',gpsTitle:'📍 GPS - أين تريد أن تذهب؟',myPlace:'أحضر مكاني 📍',walk:'🚶‍♂️ خذني مشيا',compass:'بوصلة',compassBtn:'شغل البوصلة 🧭',prog:'⏰ برنامج اليوم + منبه',progBtn:'أضف للبرنامج + منبه 🔔',budget:'💰 ميزانية الرحلة',expenseBtn:'أضف مصروف ➕',aiTitle:'💬 اسأل الذكاء الاصطناعي',send:'أرسل 🚀'},
+fr:{chooseLang:'🌍 Changer la langue du site:',safety:'🆘 Sécurité - Si tu es perdu / Sans connexion',safetyDesc:'Enregistre ta place maintenant - même sans internet tu auras la carte',noSaved:'Aucun lieu sûr enregistré',currency:'💰 Convertisseur - Depuis le Dirham',convertBtn:'Convertir 💱',exchange:'🏦 Change le plus proche',bank:'🏧 Banque la plus proche',gpsTitle:'📍 GPS - Où veux-tu aller ?',myPlace:'Ma position 📍',walk:'🚶‍♂️ Guide-moi à pied',compass:'Boussole',compassBtn:'Activer la boussole 🧭',prog:'⏰ Programme + Alarme',progBtn:'Ajouter + Alarme 🔔',budget:'💰 Budget du voyage',expenseBtn:'Ajouter dépense ➕',aiTitle:'💬 Demande à IA',send:'Envoyer 🚀'},
+en:{chooseLang:'🌍 Change full site language:',safety:'🆘 Safety - If lost / No connection',safetyDesc:'Save your place now - even without internet you will have map + way back',noSaved:'No safe place saved yet',currency:'💰 Currency Converter - From Dirham',convertBtn:'Convert Now 💱',exchange:'🏦 Nearest Exchange',bank:'🏧 Nearest Bank',gpsTitle:'📍 GPS - Where do you want to go?',myPlace:'My Location 📍',walk:'🚶‍♂️ Take me walking',compass:'Compass',compassBtn:'Start Compass 🧭',prog:'⏰ Today Program + Alarm',progBtn:'Add + Alarm 🔔',budget:'💰 Trip Budget',expenseBtn:'Add Expense ➕',aiTitle:'💬 Ask AI',send:'Send 🚀'},
+es:{chooseLang:'🌍 Cambiar idioma del sitio:',safety:'🆘 Seguridad - Si te pierdes / Sin conexión',safetyDesc:'Guarda tu lugar ahora - incluso sin internet tendrás mapa',noSaved:'Ningún lugar seguro guardado',currency:'💰 Convertidor - Desde Dirham',convertBtn:'Convertir 💱',exchange:'🏦 Casa de cambio más cercana',bank:'🏧 Banco más cercano',gpsTitle:'📍 GPS - ¿Dónde quieres ir?',myPlace:'Mi ubicación 📍',walk:'🚶‍♂️ Llévame caminando',compass:'Brújula',compassBtn:'Activar brújula 🧭',prog:'⏰ Programa + Alarma',progBtn:'Añadir + Alarma 🔔',budget:'💰 Presupuesto',expenseBtn:'Añadir gasto ➕',aiTitle:'💬 Pregunta a IA',send:'Enviar 🚀'},
+de:{chooseLang:'🌍 Sprache der Website ändern:',safety:'🆘 Sicherheit - Wenn verloren / Keine Verbindung',safetyDesc:'Speichere deinen Ort jetzt - auch ohne Internet hast du Karte',noSaved:'Kein sicherer Ort gespeichert',currency:'💰 Währungsrechner - Von Dirham',convertBtn:'Jetzt umrechnen 💱',exchange:'🏦 Nächste Wechselstube',bank:'🏧 Nächste Bank',gpsTitle:'📍 GPS - Wohin willst du?',myPlace:'Mein Standort 📍',walk:'🚶‍♂️ Zu Fuß führen',compass:'Kompass',compassBtn:'Kompass starten 🧭',prog:'⏰ Programm + Alarm',progBtn:'Hinzufügen + Alarm 🔔',budget:'💰 Reisebudget',expenseBtn:'Ausgabe hinzufügen ➕',aiTitle:'💬 Frag die KI',send:'Senden 🚀'},
+ja:{chooseLang:'🌍 サイト全体の言語を変更:',safety:'🆘 安全 - 迷った / 接続なし',safetyDesc:'今場所を保存 - インターネットなしでも地図あり',noSaved:'安全な場所が保存されていません',currency:'💰 通貨変換 - ディルハムから',convertBtn:'変換 💱',exchange:'🏦 最寄りの両替所',bank:'🏧 最寄りの銀行',gpsTitle:'📍 GPS - どこに行きたい？',myPlace:'私の位置 📍',walk:'🚶‍♂️ 歩いて案内',compass:'コンパス',compassBtn:'コンパス開始 🧭',prog:'⏰ 今日の予定 + アラーム',progBtn:'追加 + アラーム 🔔',budget:'💰 旅行予算',expenseBtn:'支出を追加 ➕',aiTitle:'💬 AIに聞く',send:'送信 🚀'},
+pt:{chooseLang:'🌍 Mudar idioma do site:',safety:'🆘 Segurança - Se perdido / Sem conexão',safetyDesc:'Salve seu lugar agora - mesmo sem internet terá mapa',noSaved:'Nenhum lugar seguro salvo',currency:'💰 Conversor - De Dirham',convertBtn:'Converter 💱',exchange:'🏦 Câmbio mais próximo',bank:'🏧 Banco mais próximo',gpsTitle:'📍 GPS - Onde queres ir?',myPlace:'Minha localização 📍',walk:'🚶‍♂️ Leva-me a pé',compass:'Bússola',compassBtn:'Iniciar bússola 🧭',prog:'⏰ Programa + Alarme',progBtn:'Adicionar + Alarme 🔔',budget:'💰 Orçamento',expenseBtn:'Adicionar despesa ➕',aiTitle:'💬 Pergunta à IA',send:'Enviar 🚀'},
+ru:{chooseLang:'🌍 Сменить язык сайта:',safety:'🆘 Безопасность - Если потерялся / Нет связи',safetyDesc:'Сохрани место сейчас - даже без интернета будет карта',noSaved:'Безопасное место не сохранено',currency:'💰 Конвертер - От дирхама',convertBtn:'Конвертировать 💱',exchange:'🏦 Ближайший обменник',bank:'🏧 Ближайший банк',gpsTitle:'📍 GPS - Куда хочешь?',myPlace:'Моё место 📍',walk:'🚶‍♂️ Веди пешком',compass:'Компас',compassBtn:'Запустить компас 🧭',prog:'⏰ Программа + Будильник',progBtn:'Добавить + Будильник 🔔',budget:'💰 Бюджет',expenseBtn:'Добавить расход ➕',aiTitle:'💬 Спроси ИИ',send:'Отправить 🚀'},
+it:{chooseLang:'🌍 Cambia lingua del sito:',safety:'🆘 Sicurezza - Se perso / Senza connessione',safetyDesc:'Salva il tuo posto ora - anche senza internet avrai mappa',noSaved:'Nessun luogo sicuro salvato',currency:'💰 Convertitore - Da Dirham',convertBtn:'Converti 💱',exchange:'🏦 Cambio più vicino',bank:'🏧 Banca più vicina',gpsTitle:'📍 GPS - Dove vuoi andare?',myPlace:'La mia posizione 📍',walk:'🚶‍♂️ Guidami a piedi',compass:'Bussola',compassBtn:'Avvia bussola 🧭',prog:'⏰ Programma + Sveglia',progBtn:'Aggiungi + Sveglia 🔔',budget:'💰 Budget viaggio',expenseBtn:'Aggiungi spesa ➕',aiTitle:'💬 Chiedi a IA',send:'Invia 🚀'}
+};
+function changeLangFull(){ let l=document.getElementById('langSel').value; localStorage.setItem('jawla_lang',l); let d=TR[l]||TR.darija; document.querySelectorAll('[data-i18n]').forEach(el=>{ let k=el.getAttribute('data-i18n'); if(d[k]) el.innerText=d[k]; }); document.documentElement.dir=(l==='en'||l==='fr'||l==='es'||l==='de'||l==='ja'||l==='pt'||l==='ru'||l==='it')?'ltr':'rtl'; }
+if(localStorage.getItem('jawla_lang')){ document.getElementById('langSel').value=localStorage.getItem('jawla_lang'); changeLangFull(); }
+
+// ⚠️ إشعار الخطر - إلا تقطع الانترنت
+function checkOnline(){ if(!navigator.onLine){ document.getElementById('offlineBanner').style.display='block'; } else { document.getElementById('offlineBanner').style.display='none'; } }
+window.addEventListener('online',checkOnline); window.addEventListener('offline',checkOnline); checkOnline();
+// كل 10 ثواني كيسجل بلاصتك بوحدو - باش إلا تلف يلقاها
+setInterval(()=>{ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>{ localStorage.setItem('jawla_lastLat',p.coords.latitude); localStorage.setItem('jawla_lastLng',p.coords.longitude); localStorage.setItem('jawla_lastTime',new Date().toLocaleString()); }); } },10000);
+function saveSafePlace(){ localStorage.setItem('jawla_safeLat',myLat); localStorage.setItem('jawla_safeLng',myLng); localStorage.setItem('jawla_safeTime',new Date().toLocaleString()); document.getElementById('savedPlaceInfo').innerHTML='✅ بلاصتك الآمنة تسجلات: '+myLat.toFixed(4)+' , '+myLng.toFixed(4)+' - '+new Date().toLocaleString(); alert('✅ تسجلات - واخا يقطع الانترنت غادي تلقاها'); }
+function showSavedMap(){ let lat=localStorage.getItem('jawla_safeLat')||localStorage.getItem('jawla_lastLat'); let lng=localStorage.getItem('jawla_safeLng')||localStorage.getItem('jawla_lastLng'); if(!lat) return alert('مازال ما سجلتي حتى بلاصة - ورك سجل بلاصتي الآمنة'); document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(parseFloat(lng)-0.05)+'%2C'+(parseFloat(lat)-0.05)+'%2C'+(parseFloat(lng)+0.05)+'%2C'+(parseFloat(lat)+0.05)+'&layer=mapnik&marker='+lat+'%2C'+lng; alert('🗺️ هادي هي الخريطة المسجلة - النقطة الحمراء هي بلاصتك الآمنة - تبعها باش ترجع'); }
+function sendSOS(){ let link='https://www.google.com/maps?q='+myLat+','+myLng; let msg='🆘 SOS JAWLA - أنا تالف / محتاج مساعدة - بلاصتي هنا: '+link+' - Lat: '+myLat+' Lng: '+myLng; window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank'); document.getElementById('sosBanner').style.display='block'; setTimeout(()=>{document.getElementById('sosBanner').style.display='none'},5000); }
+function callEmergency(){ if(confirm('📞 عيط للبوليس 19 ولا الإسعاف 15؟')) window.location.href='tel:19'; }
+
+function openAdmin(){ let pin=localStorage.getItem('jawla_pin')||'1234'; let t=prompt('👑 دخل الكود السري:'); if(t===pin){ document.getElementById('adminPanel').style.display='block'; document.getElementById('keyInput').value=localStorage.getItem('jawla_key')||''; document.getElementById('newSiteName').value=siteName; document.getElementById('newSlogan').value=slogan; window.scrollTo(0,0); alert('✅ مرحبا بيك آدم'); } else if(t!==null) alert('❌ الكود غالط'); }
 function logoutAdmin(){ document.getElementById('adminPanel').style.display='none'; }
-function changePin(){ let n=document.getElementById('newPin').value.trim(); if(n.length<4) return alert('الكود خاصو 4 على الأقل'); localStorage.setItem('jawla_pin',n); alert('✅ تبدل الكود الجديد: '+n); }
-function saveSite(){
-  let n=document.getElementById('newSiteName').value.trim(); let s=document.getElementById('newSlogan').value.trim(); let h=document.getElementById('newHero').value.trim(); let ph=document.getElementById('newPhoto').value.trim();
-  if(n){ siteName=n; localStorage.setItem('jawla_site',n); document.getElementById('siteName').innerText=n; document.getElementById('pageTitle').innerText=n; }
-  if(s){ slogan=s; localStorage.setItem('jawla_slogan',s); document.getElementById('siteSlogan').innerText=s; }
-  if(h){ hero=h; localStorage.setItem('jawla_hero',h); document.getElementById('heroImg').src=h; }
-  if(ph){ photos.push(ph); localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); }
-  alert('✅ تحفظ - دابا الموقع ولا بسميتك وتصاورك');
-}
-
+function changePin(){ let n=document.getElementById('newPin').value.trim(); if(n.length<4) return alert('الكود خاصو 4 على الأقل'); localStorage.setItem('jawla_pin',n); alert('✅ تبدل الكود: '+n); }
+function saveSite(){ let n=document.getElementById('newSiteName').value.trim(); let s=document.getElementById('newSlogan').value.trim(); let h=document.getElementById('newHero').value.trim(); let ph=document.getElementById('newPhoto').value.trim(); if(n){ siteName=n; localStorage.setItem('jawla_site',n); document.getElementById('siteName').innerText=n; } if(s){ slogan=s; localStorage.setItem('jawla_slogan',s); document.getElementById('siteSlogan').innerText=s; } if(h){ hero=h; localStorage.setItem('jawla_hero',h); document.getElementById('heroImg').src=h; } if(ph){ photos.push(ph); localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); } alert('✅ تحفظ'); }
+async function convertMoney(){ let amt=parseFloat(document.getElementById('madAmount').value)||0; document.getElementById('convertResult').innerText='⏳ كنجيب الثمن...'; try{ let r=await fetch('https://open.er-api.com/v6/latest/MAD'); let d=await r.json(); rates=d.rates; }catch(e){ rates={USD:0.11,EUR:0.10,GBP:0.085,CHF:0.095,CAD:0.15,AED:0.40,SAR:0.41,QAR:0.40,KWD:0.033,TRY:4.5,JPY:16.5,CNY:0.78}; } let list=[['🇺🇸 دولار','USD','$'],['🇪🇺 أورو','EUR','€'],['🇬🇧 جنيه','GBP','£'],['🇨🇭 فرنك','CHF','CHF'],['🇨🇦 كندي','CAD','C$'],['🇦🇪 إماراتي','AED','د.إ'],['🇸🇦 سعودي','SAR','ر.س'],['🇶🇦 قطري','QAR','ر.ق'],['🇯🇵 ين','JPY','¥'],['🇹🇷 ليرة','TRY','₺']]; document.getElementById('currGrid').innerHTML=list.map(x=>`<div class="currBox">${x[0]}<br><b>${(amt*(rates[x[1]]||0)).toFixed(2)} ${x[2]}</b></div>`).join(''); document.getElementById('convertResult').innerText='✅ '+amt+' درهم = '+(amt*rates.USD).toFixed(2)+' $ | '+(amt*rates.EUR).toFixed(2)+' €'; } convertMoney();
+function nearestExchange(){ window.open('https://www.google.com/maps/search/bureau+de+change+صرافة/@'+myLat+','+myLng+',15z','_blank'); }
+function nearestBank(){ window.open('https://www.google.com/maps/search/ATM+bank+بنك/@'+myLat+','+myLng+',15z','_blank'); }
 const LANGS={darija:{code:'ar-MA'},ar:{code:'ar-SA'},fr:{code:'fr-FR'},en:{code:'en-US'},es:{code:'es-ES'},de:{code:'de-DE'},ja:{code:'ja-JP'},pt:{code:'pt-PT'},ru:{code:'ru-RU'},it:{code:'it-IT'}};
 function curLang(){ return document.getElementById('langSel').value; }
-function saveKey(){ let k=document.getElementById('keyInput').value.trim().replace(/["'\s]/g,''); if(!k) return alert('لصق Key'); localStorage.setItem('jawla_key',k); alert('✅ تحفظ - الناس ما كيشوفوهش'); }
+function saveKey(){ let k=document.getElementById('keyInput').value.trim().replace(/["'\s]/g,''); if(!k) return alert('لصق Key'); localStorage.setItem('jawla_key',k); alert('✅ تحفظ'); }
 async function callGemini(k,text){ const models=['gemini-3.5-flash-lite','gemini-3-flash-preview','gemini-2.5-flash-lite','gemini-2.0-flash']; let last=''; for(let m of models){ try{ let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:text}]}]})}); let d=await r.json(); if(r.ok) return d.candidates[0].content.parts[0].text; last=d.error?d.error.message:'error'; if(last.includes('API key')) throw new Error(last); }catch(e){ if(e.message.includes('API key')) throw e; last=e.message; } } throw new Error(last); }
 async function testAI(){ let k=document.getElementById('keyInput').value.trim().replace(/["'\s]/g,''); if(!k) return alert('لصق Key'); document.getElementById('testResult').innerText='⏳ كنجرب...'; try{ await callGemini(k,'قول سلام'); document.getElementById('testResult').innerText='✅ AI خدام!'; }catch(e){ document.getElementById('testResult').innerText='❌ '+e.message; } }
 function getGPS(){ if(!navigator.geolocation) return alert('GPS ما خدامش'); navigator.geolocation.getCurrentPosition(p=>{ myLat=p.coords.latitude; myLng=p.coords.longitude; document.getElementById('gpsState').innerText='📍 GPS: ON'; document.getElementById('gpsInfo').innerHTML='📍 بلاصتك: '+myLat.toFixed(4)+' , '+myLng.toFixed(4); document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(myLng-0.05)+'%2C'+(myLat-0.05)+'%2C'+(myLng+0.05)+'%2C'+(myLat+0.05)+'&layer=mapnik&marker='+myLat+'%2C'+myLng; }); }
 function goWalk(){ let d=document.getElementById('dest').value.trim(); if(!d) return alert('كتب فين بغيتي تمشي'); window.open('https://www.google.com/maps/dir/'+myLat+','+myLng+'/'+encodeURIComponent(d)+'/data=!4m2!4m1!3e2','_blank'); }
-function startCompass(){ window.addEventListener('deviceorientation',e=>{ if(e.alpha!=null){ document.getElementById('needle').style.transform='rotate('+e.alpha+'deg)'; document.getElementById('deg').innerText=Math.round(360-e.alpha)+'°'; } }); alert('دور التيليفون - البوصلة غادي تدور'); }
-function addProg(){ let t=document.getElementById('progTime').value, txt=document.getElementById('progText').value.trim(); if(!txt) return alert('كتب شنو بغيتي تدير'); progs.push({t,txt}); document.getElementById('progList').innerHTML=progs.map((p,i)=>`<div class="prog"><span>⏰ ${p.t} - ${p.txt}</span><button style="width:auto" class="red" onclick="progs.splice(${i},1);addProgRender()">X</button></div>`).join(''); let now=new Date(); let [h,m]=t.split(':'); let target=new Date(); target.setHours(h,m,0,0); let diff=target-now; if(diff>0) setTimeout(()=>{ alert('🔔 منبه: دابا وقت '+txt); },diff); alert('✅ المنبه تشعل مع '+t); }
-function addProgRender(){ document.getElementById('progList').innerHTML=progs.map((p,i)=>`<div class="prog"><span>⏰ ${p.t} - ${p.txt}</span></div>`).join(''); }
+function startCompass(){ window.addEventListener('deviceorientation',e=>{ if(e.alpha!=null){ document.getElementById('needle').style.transform='rotate('+e.alpha+'deg)'; document.getElementById('deg').innerText=Math.round(360-e.alpha)+'°'; } }); alert('دور التيليفون'); }
+function addProg(){ let t=document.getElementById('progTime').value, txt=document.getElementById('progText').value.trim(); if(!txt) return alert('كتب شنو بغيتي تدير'); progs.push({t,txt}); document.getElementById('progList').innerHTML=progs.map(p=>`<div class="prog"><span>⏰ ${p.t} - ${p.txt}</span></div>`).join(''); let now=new Date(); let [h,m]=t.split(':'); let target=new Date(); target.setHours(h,m,0,0); let diff=target-now; if(diff>0) setTimeout(()=>{ alert('🔔 منبه: دابا وقت '+txt); },diff); alert('✅ المنبه تشعل مع '+t); }
 function addExpense(){ let name=document.getElementById('expenseName').value.trim()||'مصروف'; let amt=parseFloat(document.getElementById('expenseAmt').value)||0; exps.push({name,amt}); let total=parseFloat(document.getElementById('totalBudget').value)||0; let spent=exps.reduce((s,e)=>s+e.amt,0); document.getElementById('budgetInfo').innerText='💰 عندك: '+total+' | صرفتي: '+spent+' | بقا ليك: '+(total-spent)+' درهم'; document.getElementById('expList').innerHTML=exps.map(e=>`<div class="prog"><span>${e.name}</span><b>${e.amt} درهم</b></div>`).join(''); }
-async function askAI(){ let k=localStorage.getItem('jawla_key')||''; let q=document.getElementById('q').value.trim(); if(!q) return; if(!k) return alert('Admin مازال ما حطش الـ Key'); let chat=document.getElementById('chat'); chat.innerHTML+=`<div class="msg me">${q}</div>`; document.getElementById('q').value=''; chat.innerHTML+=`<div class="msg" id="loading">⏳ AI كيكتب...</div>`; try{ let ans=await callGemini(k,'جاوب بلغة '+curLang()+' باختصار. السؤال: '+q); lastAnswer=ans; document.getElementById('loading').remove(); chat.innerHTML+=`<div class="msg">${ans}</div>`; speakLast(); }catch(e){ document.getElementById('loading').remove(); chat.innerHTML+=`<div class="msg">❌ ${e.message}</div>`; } }
+async function askAI(){ let k=localStorage.getItem('jawla_key')||''; let q=document.getElementById('q').value.trim(); if(!q) return; if(!k) return alert('Admin مازال ما حطش Key'); let chat=document.getElementById('chat'); chat.innerHTML+=`<div class="msg me">${q}</div>`; document.getElementById('q').value=''; chat.innerHTML+=`<div class="msg" id="loading">⏳ AI كيكتب...</div>`; try{ let ans=await callGemini(k,'جاوب بلغة '+curLang()+' باختصار. السؤال: '+q); lastAnswer=ans; document.getElementById('loading').remove(); chat.innerHTML+=`<div class="msg">${ans}</div>`; speakLast(); }catch(e){ document.getElementById('loading').remove(); chat.innerHTML+=`<div class="msg">❌ ${e.message}</div>`; } }
 function speakLast(){ if(!lastAnswer) return; let u=new SpeechSynthesisUtterance(lastAnswer); u.lang=LANGS[curLang()].code; speechSynthesis.speak(u); }
 function listenVoice(){ let SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return alert('استعمل Chrome'); let r=new SR(); r.lang=LANGS[curLang()].code; r.onresult=e=>{ document.getElementById('q').value=e.results[0][0].transcript; askAI(); }; r.start(); }
 </script>
