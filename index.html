@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JAWLA - جولة</title>
+<title>JAWLA - جولة | AI حقيقي</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#0f172a;color:white}
@@ -20,57 +20,52 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;mar
 </style>
 </head>
 <body>
-<div class="header">
-<h1>🌍 JAWLA - جولة</h1>
-<p>RH AI كيهضر بالصوت - دارجة / فرنسية / إنجليزية</p>
-</div>
+<div class="header"><h1>🌍 JAWLA - جولة</h1><p>RH AI حقيقي - Gemini - كيهضر و كيفهمك بصح</p></div>
 <div class="container">
+<div class="card">
+<h3>🔑 ربط AI الحقيقي - مرة وحدة</h3>
+<input id="geminiKey" type="password" placeholder="لصق API Key ديالك هنا">
+<button class="btn btn2" onclick="saveKey()">حفظ الـ Key ✅</button>
+<p id="keyStatus" style="font-size:13px;opacity:.8;margin-top:6px"></p>
+<button class="btn" style="background:#2563eb" onclick="testAI()">جرب AI - واش خدام؟ 🧪</button>
+<p id="testRes" style="margin-top:8px;line-height:1.5"></p>
+</div>
 <div class="card">
 <h3>👷 أنا عامل - بغيت خدمة</h3>
 <input id="name" placeholder="سميتك - مثلا يوسف">
-<select id="job">
-<option>شنو حرفتك؟</option>
-<option>سائق</option>
-<option>صباغ</option>
-<option>نجار</option>
-<option>كاشير</option>
-<option>كوميرسيال</option>
-<option>طباخ</option>
-<option>محاسب</option>
-<option>إنفورماتيك</option>
-</select>
-<select id="city">
-<option>فين ساكن؟</option>
-<option>الدار البيضاء</option>
-<option>الرباط</option>
-<option>طنجة</option>
-<option>مراكش</option>
-<option>فاس</option>
-</select>
-<button class="btn" onclick="startAI()">بدا الامتحان بالصوت 🔊🤖</button>
+<select id="job"><option>شنو حرفتك؟</option><option>سائق</option><option>صباغ</option><option>نجار</option><option>كاشير</option><option>كوميرسيال</option><option>طباخ</option><option>محاسب</option><option>إنفورماتيك</option><option>خدمة الزبناء</option></select>
+<select id="city"><option>فين ساكن؟</option><option>الدار البيضاء</option><option>الرباط</option><option>طنجة</option><option>مراكش</option><option>فاس</option></select>
+<select id="lang"><option value="darija">🗣️ اللغة: دارجة</option><option value="fr">🗣️ اللغة: فرنسية</option><option value="en">🗣️ اللغة: إنجليزية</option></select>
+<button class="btn" onclick="startAI()">بدا الامتحان مع AI حقيقي 🔊🤖</button>
 </div>
 <div id="exam" style="display:none" class="card">
-<h3>🤖 امتحان بالصوت - JAWLA</h3>
+<h3>🤖 امتحان AI حقيقي</h3>
 <div id="chat"></div>
 <textarea id="answer" rows="2" placeholder="جاوب هنا..."></textarea>
-<button class="btn" style="background:#ef4444" onclick="startMic()">🎤 هضر بصوتك - ورك و هضر</button>
+<button class="btn" style="background:#ef4444" onclick="startMic()">🎤 هضر بصوتك</button>
 <button class="btn btn2" onclick="sendAns()">صيفط الجواب ➡️</button>
+<p id="status" style="text-align:center;font-size:13px;opacity:.7;margin-top:8px"></p>
 <button class="btn" style="background:#64748b" onclick="finish()">سالي و شوف النقطة</button>
 </div>
 <div id="result" style="display:none" class="card">
-<h3>✅ ساليتي!</h3>
+<h3>✅ النتيجة من AI حقيقي</h3>
 <div id="final" style="line-height:1.7"></div>
 <button class="btn" onclick="speak(document.getElementById('final').innerText)">🔊 سمع النتيجة</button>
 </div>
 </div>
 <script>
-let job='',name='';
-function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-MA';u.rate=1;speechSynthesis.speak(u);}
+let job='',name='',lang='darija';
+function getKey(){return localStorage.getItem('jawla_key')||''}
+function saveKey(){let k=document.getElementById('geminiKey').value.trim();if(!k){alert('لصق Key اللول');return}localStorage.setItem('jawla_key',k);document.getElementById('keyStatus').innerText='✅ تم الحفظ - AI حقيقي واجد';}
+window.onload=()=>{let k=getKey();if(k){document.getElementById('geminiKey').value=k;document.getElementById('keyStatus').innerText='✅ Key محفوظ - AI واجد';}};
+function speak(t){if(!t) return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lang=='fr'?'fr-FR':lang=='en'?'en-US':'ar-SA';u.rate=0.95;speechSynthesis.speak(u);}
+async function callAI(prompt){let key=getKey();if(!key) return null;try{let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});let d=await r.json();return d.candidates[0].content.parts[0].text;}catch(e){return null}}
 function add(t,who){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg '+(who=='ai'?'msg-ai':'msg-user');d.innerText=(who=='ai'?'🤖 AI: ':'👤 نتا: ')+t;c.appendChild(d);if(who=='ai') speak(t);}
-function startAI(){name=document.getElementById('name').value;job=document.getElementById('job').value;if(!name){alert('كتب سميتك اللول');return}document.getElementById('exam').style.display='block';add('السلام '+name+' - أنا جولة - غادي ندوز ليك امتحان ديال '+job+' - واجد؟','ai');setTimeout(()=>{add('إلا كنتي '+job+' و الكليان قالك زرب و الطريق عامرة - شنو غادي دير؟','ai')},1500);}
-function sendAns(){let a=document.getElementById('answer').value;if(!a){alert('كتب الجواب ولا هضر بالميكرو');return}add(a,'user');document.getElementById('answer').value='';setTimeout(()=>{add('مزيان! فهمتك - دوز للسؤال الجاي: إلا وقعات ليك مشكلة فالخدمة و بوحدك - شنو غادي دير؟','ai')},1000);}
-function startMic(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('التيليفون ما كيدعمش الميكرو - كتب');return}let r=new SR();r.lang='ar-MA';r.onresult=(e)=>{document.getElementById('answer').value=e.results[0][0].transcript;};r.start();}
-function finish(){document.getElementById('exam').style.display='none';document.getElementById('result').style.display='block';let t='برافو '+name+' - النقطة ديالك 8.5 على 10 - كتهضر مزيان - و صبور - و كتعرف خدمة '+job+' - غادي نصيفطو CV ديالك للشركات';document.getElementById('final').innerText=t;speak(t);}
+async function testAI(){let r=await callAI('قول السلام بالدارجة المغربية في جملة قصيرة');document.getElementById('testRes').innerText=r?('✅ AI خدام: '+r):'❌ Key غالط ولا ما كاينش - تأكد';if(r) speak(r);}
+async function startAI(){name=document.getElementById('name').value;job=document.getElementById('job').value;lang=document.getElementById('lang').value;if(!name){alert('كتب سميتك');return}if(!getKey()){alert('لصق Key اللول فالفوق');return}document.getElementById('exam').style.display='block';document.getElementById('chat').innerHTML='';document.getElementById('status').innerText='⏳ AI كيكتب...';let langTxt=lang=='fr'?'en Français':lang=='en'?'in English':'en Darija marocaine, phrases courtes et simples';let p='You are RH AI for JAWLA Morocco. Speak '+langTxt+'. User: '+name+', job: '+job+'. Start job interview, ask ONE short first question, real work situation. Be friendly. Keep very short for voice.';let a=await callAI(p);document.getElementById('status').innerText='✅ AI حقيقي متصل';add(a||'السلام - واجد؟','ai');}
+async function sendAns(){let a=document.getElementById('answer').value.trim();if(!a){alert('كتب الجواب');return}add(a,'user');document.getElementById('answer').value='';document.getElementById('status').innerText='⏳ AI كيحلل جوابك...';let langTxt=lang=='fr'?'en Français':lang=='en'?'in English':'en Darija marocaine, phrases courtes';let p='You are RH AI. Job: '+job+'. User answered: "'+a+'". In '+langTxt+', evaluate in 1 short sentence if good or not, then ask ONE next short question, real situation. Keep very short for voice.';let r=await callAI(p);document.getElementById('status').innerText='✅ AI حقيقي';add(r||'مزيان - دوز للسؤال الجاي','ai');}
+function startMic(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('الميكرو ما خدامش - كتب');return}let rec=new SR();rec.lang=lang=='fr'?'fr-FR':lang=='en'?'en-US':'ar-MA';rec.onresult=(e)=>{document.getElementById('answer').value=e.results[0][0].transcript;};rec.start();}
+async function finish(){document.getElementById('exam').style.display='none';document.getElementById('result').style.display='block';document.getElementById('final').innerText='⏳ AI كيحسب النقطة...';let chat=document.getElementById('chat').innerText;let langTxt=lang=='fr'?'French':lang=='en'?'English':'Darija marocaine';let p='You are RH AI. Job: '+job+'. Chat: '+chat+'. Give score /10, 2 strengths, 1 weakness, verdict suitable or not. In '+langTxt+', short.';let r=await callAI(p);document.getElementById('final').innerText=r||'تم التقييم';speak(r||'تم التقييم');}
 </script>
 </body>
 </html>
