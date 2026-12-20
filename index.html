@@ -5,67 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JAWLA - جولة | AI حقيقي</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#0f172a;color:white}
-.header{background:linear-gradient(135deg,#f97316,#ea580c);padding:22px;text-align:center}
-.header h1{font-size:32px}
-.container{max-width:500px;margin:0 auto;padding:15px}
-.card{background:#1e293b;border-radius:16px;padding:18px;margin:12px 0}
-.btn{background:#ea580c;color:white;border:none;padding:14px;width:100%;border-radius:12px;font-size:17px;font-weight:bold;margin-top:10px}
-.btn2{background:#22c55e}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;background:#334155;color:white}
-.msg{padding:10px;border-radius:12px;margin:8px 0;line-height:1.6}
-.msg-ai{background:#334155}
-.msg-user{background:#ea580c}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0f172a;color:#fff;padding:15px}
+.card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin:8px 0;font-size:15px}
+button{width:100%;padding:13px;border:none;border-radius:10px;background:#22c55e;color:#000;font-weight:bold;font-size:16px;cursor:pointer;margin-top:6px}
+button.blue{background:#3b82f6;color:#fff}
+#chat{background:#0f172a;border-radius:10px;padding:12px;min-height:180px;max-height:350px;overflow:auto;text-align:right}
+.msg{margin:8px 0;padding:10px;border-radius:10px;background:#334155}
+.msg.me{background:#2563eb}
+small{color:#94a3b8}
 </style>
 </head>
 <body>
-<div class="header"><h1>🌍 JAWLA - جولة</h1><p>RH AI حقيقي - Gemini - كيهضر و كيفهمك بصح</p></div>
-<div class="container">
+
+<h2 style="text-align:center">🌍 JAWLA - جولة</h2>
+<p style="text-align:center"><small>AI حقيقي - Gemini - كيخدم مع AQ.</small></p>
+
 <div class="card">
-<h3>🔑 ربط AI الحقيقي - مرة وحدة</h3>
-<input id="geminiKey" type="password" placeholder="لصق API Key ديالك هنا">
-<button class="btn btn2" onclick="saveKey()">حفظ الـ Key ✅</button>
-<p id="keyStatus" style="font-size:13px;opacity:.8;margin-top:6px"></p>
-<button class="btn" style="background:#2563eb" onclick="testAI()">جرب AI - واش خدام؟ 🧪</button>
-<p id="testRes" style="margin-top:8px;line-height:1.5"></p>
+<b>🔑 ربط AI الحقيقي</b><br>
+<small>لصق الـ Key اللي كيبدا بـ AQ.</small>
+<input id="keyInput" type="password" placeholder="لصق الـ Key هنا...">
+<button onclick="saveKey()">حفظ الـ Key ✅</button>
+<button class="blue" onclick="testAI()">جرب AI 🧪</button>
+<p id="testResult"></p>
 </div>
+
 <div class="card">
-<h3>👷 أنا عامل - بغيت خدمة</h3>
-<input id="name" placeholder="سميتك - مثلا يوسف">
-<select id="job"><option>شنو حرفتك؟</option><option>سائق</option><option>صباغ</option><option>نجار</option><option>كاشير</option><option>كوميرسيال</option><option>طباخ</option><option>محاسب</option><option>إنفورماتيك</option><option>خدمة الزبناء</option></select>
-<select id="city"><option>فين ساكن؟</option><option>الدار البيضاء</option><option>الرباط</option><option>طنجة</option><option>مراكش</option><option>فاس</option></select>
-<select id="lang"><option value="darija">🗣️ اللغة: دارجة</option><option value="fr">🗣️ اللغة: فرنسية</option><option value="en">🗣️ اللغة: إنجليزية</option></select>
-<button class="btn" onclick="startAI()">بدا الامتحان مع AI حقيقي 🔊🤖</button>
+<b>💬 سول AI على أي بلاصة فالمغرب</b>
+<div id="chat"><div class="msg">أنا AI ديال جولة 🌍 سولني على مراكش، شفشاون، أكادير...</div></div>
+<textarea id="q" rows="2" placeholder="مثلا: عطيني برنامج 2 أيام فمراكش..."></textarea>
+<button onclick="askAI()">سيفط لـ AI 🚀</button>
 </div>
-<div id="exam" style="display:none" class="card">
-<h3>🤖 امتحان AI حقيقي</h3>
-<div id="chat"></div>
-<textarea id="answer" rows="2" placeholder="جاوب هنا..."></textarea>
-<button class="btn" style="background:#ef4444" onclick="startMic()">🎤 هضر بصوتك</button>
-<button class="btn btn2" onclick="sendAns()">صيفط الجواب ➡️</button>
-<p id="status" style="text-align:center;font-size:13px;opacity:.7;margin-top:8px"></p>
-<button class="btn" style="background:#64748b" onclick="finish()">سالي و شوف النقطة</button>
-</div>
-<div id="result" style="display:none" class="card">
-<h3>✅ النتيجة من AI حقيقي</h3>
-<div id="final" style="line-height:1.7"></div>
-<button class="btn" onclick="speak(document.getElementById('final').innerText)">🔊 سمع النتيجة</button>
-</div>
-</div>
+
 <script>
-let job='',name='',lang='darija';
-function getKey(){return localStorage.getItem('jawla_key')||''}
-function saveKey(){let k=document.getElementById('geminiKey').value.trim();if(!k){alert('لصق Key اللول');return}localStorage.setItem('jawla_key',k);document.getElementById('keyStatus').innerText='✅ تم الحفظ - AI حقيقي واجد';}
-window.onload=()=>{let k=getKey();if(k){document.getElementById('geminiKey').value=k;document.getElementById('keyStatus').innerText='✅ Key محفوظ - AI واجد';}};
-function speak(t){if(!t) return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lang=='fr'?'fr-FR':lang=='en'?'en-US':'ar-SA';u.rate=0.95;speechSynthesis.speak(u);}
-async function callAI(prompt){let key=getKey();if(!key) return null;try{let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});let d=await r.json();return d.candidates[0].content.parts[0].text;}catch(e){return null}}
-function add(t,who){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg '+(who=='ai'?'msg-ai':'msg-user');d.innerText=(who=='ai'?'🤖 AI: ':'👤 نتا: ')+t;c.appendChild(d);if(who=='ai') speak(t);}
-async function testAI(){let r=await callAI('قول السلام بالدارجة المغربية في جملة قصيرة');document.getElementById('testRes').innerText=r?('✅ AI خدام: '+r):'❌ Key غالط ولا ما كاينش - تأكد';if(r) speak(r);}
-async function startAI(){name=document.getElementById('name').value;job=document.getElementById('job').value;lang=document.getElementById('lang').value;if(!name){alert('كتب سميتك');return}if(!getKey()){alert('لصق Key اللول فالفوق');return}document.getElementById('exam').style.display='block';document.getElementById('chat').innerHTML='';document.getElementById('status').innerText='⏳ AI كيكتب...';let langTxt=lang=='fr'?'en Français':lang=='en'?'in English':'en Darija marocaine, phrases courtes et simples';let p='You are RH AI for JAWLA Morocco. Speak '+langTxt+'. User: '+name+', job: '+job+'. Start job interview, ask ONE short first question, real work situation. Be friendly. Keep very short for voice.';let a=await callAI(p);document.getElementById('status').innerText='✅ AI حقيقي متصل';add(a||'السلام - واجد؟','ai');}
-async function sendAns(){let a=document.getElementById('answer').value.trim();if(!a){alert('كتب الجواب');return}add(a,'user');document.getElementById('answer').value='';document.getElementById('status').innerText='⏳ AI كيحلل جوابك...';let langTxt=lang=='fr'?'en Français':lang=='en'?'in English':'en Darija marocaine, phrases courtes';let p='You are RH AI. Job: '+job+'. User answered: "'+a+'". In '+langTxt+', evaluate in 1 short sentence if good or not, then ask ONE next short question, real situation. Keep very short for voice.';let r=await callAI(p);document.getElementById('status').innerText='✅ AI حقيقي';add(r||'مزيان - دوز للسؤال الجاي','ai');}
-function startMic(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('الميكرو ما خدامش - كتب');return}let rec=new SR();rec.lang=lang=='fr'?'fr-FR':lang=='en'?'en-US':'ar-MA';rec.onresult=(e)=>{document.getElementById('answer').value=e.results[0][0].transcript;};rec.start();}
-async function finish(){document.getElementById('exam').style.display='none';document.getElementById('result').style.display='block';document.getElementById('final').innerText='⏳ AI كيحسب النقطة...';let chat=document.getElementById('chat').innerText;let langTxt=lang=='fr'?'French':lang=='en'?'English':'Darija marocaine';let p='You are RH AI. Job: '+job+'. Chat: '+chat+'. Give score /10, 2 strengths, 1 weakness, verdict suitable or not. In '+langTxt+', short.';let r=await callAI(p);document.getElementById('final').innerText=r||'تم التقييم';speak(r||'تم التقييم');}
+let savedKey = localStorage.getItem('jawla_key') || '';
+if(savedKey){ document.getElementById('keyInput').value = savedKey; }
+
+function saveKey(){
+  let k = document.getElementById('keyInput').value.trim();
+  if(!k){ alert('لصق الـ Key بعدا'); return; }
+  // حيد الفراغات والاقتباسات اللي كيجيو مع الكوبي
+  k = k.replace(/["'\s]/g,'');
+  localStorage.setItem('jawla_key', k);
+  savedKey = k;
+  document.getElementById('keyInput').value = k;
+  alert('✅ تحفظ - دابا ورك جرب AI');
+}
+
+async function testAI(){
+  let k = document.getElementById('keyInput').value.trim().replace(/["'\s]/g,'');
+  if(!k){ alert('لصق الـ Key بعدا'); return; }
+  document.getElementById('testResult').innerText = '⏳ كنجرب...';
+  try{
+    let res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-goog-api-key':k},
+      body: JSON.stringify({contents:[{parts:[{text:'قول سلام'}]}]})
+    });
+    let data = await res.json();
+    if(!res.ok){
+      throw new Error(data.error ? data.error.message : 'Key غالط');
+    }
+    document.getElementById('testResult').innerText = '✅ AI خدام! صافي ساليتي';
+    document.getElementById('testResult').style.color = '#22c55e';
+  }catch(e){
+    document.getElementById('testResult').innerText = '❌ ' + e.message;
+    document.getElementById('testResult').style.color = '#ef4444';
+  }
+}
+
+async function askAI(){
+  let k = localStorage.getItem('jawla_key') || '';
+  let q = document.getElementById('q').value.trim();
+  if(!q) return;
+  if(!k){ alert('لصق الـ Key بعدا وحفظو'); return; }
+  let chat = document.getElementById('chat');
+  chat.innerHTML += `<div class="msg me">${q}</div>`;
+  document.getElementById('q').value = '';
+  chat.innerHTML += `<div class="msg" id="loading">⏳ AI كيكتب...</div>`;
+  chat.scrollTop = chat.scrollHeight;
+  try{
+    let res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-goog-api-key':k},
+      body: JSON.stringify({contents:[{parts:[{text:'جاوب بالدارجة المغربية باختصار. السؤال: '+q}]}]})
+    });
+    let data = await res.json();
+    if(!res.ok) throw new Error(data.error ? data.error.message : 'Key غالط');
+    let ans = data.candidates[0].content.parts[0].text;
+    document.getElementById('loading').remove();
+    chat.innerHTML += `<div class="msg">${ans}</div>`;
+  }catch(e){
+    document.getElementById('loading').remove();
+    chat.innerHTML += `<div class="msg">❌ ${e.message} - تأكد من الـ Key</div>`;
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
 </script>
 </body>
 </html>
