@@ -17,23 +17,20 @@ button.blue{background:#3b82f6;color:#fff} button.orange{background:#f59e0b} but
 #compass{width:110px;height:110px;border-radius:50%;background:#0f172a;border:4px solid #f59e0b;margin:10px auto;position:relative} #needle{font-size:42px;position:absolute;top:18px;left:0;right:0}
 .mapbox{border-radius:12px;overflow:hidden} .mapbox iframe{width:100%;height:260px;border:0}
 .badge{background:#22c55e;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.gallery{display:flex;gap:8px;overflow-x:auto} .gallery img{width:150px;height:110px;object-fit:cover;border-radius:12px}
-.hero{border-radius:16px;overflow:hidden;margin-bottom:12px;position:relative} .hero img{width:100%;height:180px;object-fit:cover;display:block} .hero h1{position:absolute;bottom:10px;right:14px;margin:0;text-shadow:0 2px 10px #000;font-size:28px}
+.gallery{display:flex;gap:8px;overflow-x:auto} .gallery img{width:150px;height:110px;object-fit:cover;border-radius:12px;pointer-events:auto;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.hero{border-radius:16px;overflow:hidden;margin-bottom:12px;position:relative} .hero img{width:100%;height:180px;object-fit:cover;display:block;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .prog{display:flex;justify-content:space-between;background:#0f172a;padding:9px;border-radius:10px;margin:5px 0}
 .currGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px} .currBox{background:#0f172a;padding:10px;border-radius:10px;text-align:center;border:1px solid #334155} .currBox b{font-size:17px;color:#22c55e}
 .prayGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px} .prayBox{background:#0f172a;padding:10px;border-radius:10px;text-align:center;border:1px solid #22c55e} .prayBox b{color:#f59e0b}
 #offlineBanner{display:none;background:#ef4444;color:#fff;text-align:center;padding:12px;border-radius:12px;margin-bottom:12px;font-weight:bold}
 small{color:#94a3b8}
-.photoItem{position:relative;flex-shrink:0} .photoItem button{position:absolute;top:2px;left:2px;width:26px;height:26px;padding:0;font-size:12px;border-radius:50%}
-/* الواجهة فقط */
 #loginScreen{position:fixed;inset:0;background:#0f172a;z-index:999;overflow:auto;padding:16px;text-align:center}
-#loginScreen img{width:100%;height:200px;object-fit:cover;border-radius:16px}
+#loginScreen img{width:100%;height:200px;object-fit:cover;border-radius:16px;-webkit-touch-callout:none;user-select:none}
 .loginCard{background:#1e293b;border-radius:16px;padding:16px;margin-top:12px;text-align:right}
-.tabBtn{flex:1;padding:12px;border-radius:12px;background:#334155;color:#fff;font-weight:bold;cursor:pointer;border:2px solid transparent;text-align:center}
-.tabBtn.active{background:#22c55e;color:#000;border-color:#22c55e}
-/* زر إعدادات احترافي - لداخل */
+.tabBtn{flex:1;padding:12px;border-radius:12px;background:#334155;color:#fff;font-weight:bold;cursor:pointer;text-align:center}
+.tabBtn.active{background:#22c55e;color:#000}
 .topHeader{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.settingsTopBtn{background:#fff;color:#000;width:48px;height:48px;border-radius:14px;font-size:22px;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.4);flex-shrink:0}
+.settingsTopBtn{background:#fff;color:#000;width:48px;height:48px;border-radius:14px;font-size:22px;padding:0;flex-shrink:0}
 #settingsPanel{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;display:none;align-items:flex-end;justify-content:center}
 .settingsBox{background:#1e293b;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:18px;max-height:88vh;overflow:auto}
 .setItem{display:flex;justify-content:space-between;align-items:center;background:#0f172a;padding:14px;border-radius:14px;margin:7px 0;cursor:pointer}
@@ -44,80 +41,67 @@ small{color:#94a3b8}
 #adminPanel{display:none}
 .transportBtn{display:flex;align-items:center;gap:10px;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:6px 0;cursor:pointer}
 .transportBtn b{flex:1}
+.locked{opacity:.5;pointer-events:none}
 </style>
 </head>
-<body>
+<body oncontextmenu="return false">
 
-<!-- 👋 الواجهة فقط - تسجيل -->
 <div id="loginScreen">
-<img id="loginHero" src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80">
-<h1>🌍 JAWLA - جولة</h1><p>اكتشف المغرب بذكاء | Discover Morocco</p>
+<img id="loginHero" src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80" draggable="false">
+<h1>🌍 JAWLA - جولة</h1><p>اكتشف المغرب بذكاء</p>
 <div class="gallery" id="loginGallery"></div>
 <div class="loginCard">
 <div style="display:flex;gap:8px;margin-bottom:10px">
 <div class="tabBtn active" id="tabCode" onclick="switchTab('code')">🔐 سمية + كود</div>
 <div class="tabBtn" id="tabEmail" onclick="switchTab('email')">📧 بريد إلكتروني</div>
 </div>
-<!-- تسجيل بالسمية + كود -->
-<div id="formCode">
-<input id="userName" placeholder="سميتك - مثلا: آدم">
-<input id="userCode" type="password" placeholder="الكود ديالك - مثلا: 1234">
-<small>أول مرة؟ دير أي كود بغيتي - و عقل عليه - هو اللي غادي تدخل بيه من بعد</small>
-<button class="gold" onclick="loginWithCode()">دخل بالكود 🚀</button>
-</div>
-<!-- تسجيل بالبريد -->
-<div id="formEmail" style="display:none">
-<input id="userName2" placeholder="سميتك">
-<input id="userEmail" type="email" placeholder="البريد الإلكتروني - example@gmail.com">
-<input id="userPass" type="password" placeholder="كلمة السر">
-<button class="blue" onclick="loginWithEmail()">دخل بالبريد 📧</button>
-</div>
+<div id="formCode"><input id="userName" placeholder="سميتك - مثلا: آدم"><input id="userCode" type="password" placeholder="الكود ديالك - مثلا: 1234"><button class="gold" onclick="loginWithCode()">دخل بالكود 🚀</button></div>
+<div id="formEmail" style="display:none"><input id="userName2" placeholder="سميتك"><input id="userEmail" type="email" placeholder="البريد - example@gmail.com"><input id="userPass" type="password" placeholder="كلمة السر"><button class="blue" onclick="loginWithEmail()">دخل بالبريد 📧</button></div>
 <label>🌍 ختار اللغة ديالك:</label>
 <select id="loginLang"><option value="darija">🇲🇦 دارجة</option><option value="ar">🇸🇦 العربية</option><option value="fr">🇫🇷 Français</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="ja">🇯🇵 日本語</option><option value="pt">🇵🇹 Português</option><option value="ru">🇷🇺 Русский</option><option value="it">🇮🇹 Italiano</option></select>
 </div></div>
 
-<!-- ⚙️ إعدادات احترافية - كتطلع من لتحت -->
+<!-- ⚙️ إعدادات - الزبون: غي خدمات / Admin: كلشي -->
 <div id="settingsPanel" onclick="if(event.target===this) closeSettings()">
 <div class="settingsBox">
 <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">⚙️ إعدادات</h2><button style="width:auto;padding:8px 16px" class="red" onclick="closeSettings()">✕</button></div>
 <p id="settingsUser" style="background:#22c55e;color:#000;padding:10px;border-radius:12px;font-weight:bold;text-align:center">👋</p>
 
-<div class="setSection"><h3>👤 الحساب</h3>
+<div class="setSection"><h3>👤 الحساب - ديالك</h3>
 <div class="setItem" onclick="editName()"><span>👤</span><b>السمية - <span id="setNameShow"></span></b><span>›</span></div>
-<div class="setItem" onclick="editEmail()"><span>📧</span><b>البريد - <span id="setEmailShow"></span></b><span>›</span></div>
 <div class="setItem" onclick="logoutUser()"><span>🚪</span><b>بدل الحساب / خرج</b><span>›</span></div></div>
 
 <div class="setSection"><h3>🌍 اللغة</h3>
 <select id="langSel" onchange="changeLangFull()"><option value="darija">🇲🇦 دارجة</option><option value="ar">🇸🇦 العربية</option><option value="fr">🇫🇷 Français</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="ja">🇯🇵 日本語</option><option value="pt">🇵🇹 Português</option><option value="ru">🇷🇺 Русский</option><option value="it">🇮🇹 Italiano</option></select></div>
 
-<div class="setSection"><h3>🔔 التنبيهات</h3>
+<div class="setSection"><h3>🔔 التنبيهات - ديالك</h3>
 <div class="setItem"><span>🔔</span><b>منبه البرنامج</b><input type="checkbox" class="switch" id="setAlarm" checked onchange="saveSettings()"></div>
 <div class="setItem"><span>📶</span><b>إشعار إلا تقطع الانترنت</b><input type="checkbox" class="switch" id="setOffline" checked onchange="saveSettings()"></div>
 <div class="setItem"><span>📍</span><b>GPS تلقائي</b><input type="checkbox" class="switch" id="setGps" onchange="saveSettings()"></div></div>
 
-<div class="setSection"><h3>🕌 الصلاة و الخريطة</h3>
-<input id="prayCity" value="Rabat" placeholder="مدينة الصلاة"><button class="dark" onclick="savePrayCity()">حفظ المدينة 🕌</button></div>
+<div class="setSection"><h3>🕌 مدينة الصلاة - ديالك</h3>
+<input id="prayCity" value="Rabat"><button class="dark" onclick="savePrayCity()">حفظ المدينة 🕌</button></div>
 
-<div class="setSection"><h3>🖼️ التصاور</h3>
-<input type="file" accept="image/*" onchange="uploadPhoto(this)"><input id="newPhoto" placeholder="ولا لصق ليان تصويرة"><button class="gold" onclick="saveSite()">حفظ التصاور 💾</button></div>
-
-<div class="setSection" id="adminPanel" style="border:2px solid #f59e0b;border-radius:14px;padding:12px"><h3>👑 Admin - كولشي عندك</h3>
-<input id="newSiteName" placeholder="سمية جديدة للموقع"><input id="newSlogan" placeholder="شعار جديد"><button class="gold" onclick="saveSite()">حفظ سمية الموقع 💾</button><hr>
-<b>🔑 AI Key - سري</b><input id="keyInput" type="password" placeholder="AQ. ..."><button onclick="saveKey()">حفظ الـ Key ✅</button><button class="blue" onclick="testAI()">جرب AI 🧪</button><p id="testResult"></p><hr>
-<b>🔐 بدل الكود السري</b><input id="newPin" type="password" placeholder="كود جديد"><button class="red" onclick="changePin()">بدل الكود 🔐</button><button onclick="logoutAdmin()">خرج من Admin 🚪</button></div>
-<div class="setItem" onclick="openAdmin()"><span>👑</span><b>دخل كـ Admin</b><span>›</span></div>
+<!-- 👑 هادو غي Admin - الزبون ما كيشوفهمش -->
+<div id="adminPanel" style="border:2px solid #f59e0b;border-radius:14px;padding:12px">
+<h3>👑 Admin - كولشي عندك نتا بوحدك</h3>
+<b>🖼️ التصاور - غي Admin كيبدلهم</b>
+<input type="file" accept="image/*" onchange="uploadPhoto(this)">
+<input id="newPhoto" placeholder="ولا لصق ليان تصويرة">
+<input id="newSiteName" placeholder="سمية جديدة للموقع"><input id="newSlogan" placeholder="شعار جديد">
+<button class="gold" onclick="saveSite()">حفظ كلشي 💾</button><button class="red" onclick="clearPhotos()">مسح كاع التصاور 🗑️</button><hr>
+<b>🔑 AI Key - سري - غي Admin</b><input id="keyInput" type="password" placeholder="AQ. ..."><button onclick="saveKey()">حفظ الـ Key ✅</button><button class="blue" onclick="testAI()">جرب AI 🧪</button><p id="testResult"></p><hr>
+<b>🔐 بدل الكود السري ديال Admin</b><input id="newPin" type="password" placeholder="كود جديد"><button class="red" onclick="changePin()">بدل الكود 🔐</button>
+<button onclick="logoutAdmin()">خرج من Admin 🚪</button>
+</div>
+<div class="setItem" onclick="openAdmin()"><span>👑</span><b>دخل كـ Admin - عندو كلشي</b><span>›</span></div>
 <button class="dark" onclick="closeSettings()">سد الإعدادات</button>
 </div></div>
 
 <div id="offlineBanner">⚠️ ⛔ خطر - تقطعات الكونكسيون</div>
-
-<!-- الهيدر - لداخل - فيه زر إعدادات احترافي -->
-<div class="topHeader">
-<div><h2 id="siteName" style="margin:0">🌍 JAWLA - جولة</h2><small id="siteSlogan">اكتشف المغرب بذكاء</small><br><span class="badge" id="gpsState">📍 GPS: OFF</span></div>
-<button class="settingsTopBtn" onclick="openSettings()">⚙️</button>
-</div>
+<div class="topHeader"><div><h2 id="siteName" style="margin:0">🌍 JAWLA - جولة</h2><small id="siteSlogan">اكتشف المغرب بذكاء</small><br><span class="badge" id="gpsState">📍 GPS: OFF</span></div><button class="settingsTopBtn" onclick="openSettings()">⚙️</button></div>
 <div style="background:#22c55e;color:#000;padding:10px;border-radius:12px;font-weight:bold;text-align:center;margin-bottom:12px" id="userWelcome">👋 مرحبا</div>
-<div class="hero"><img id="heroImg" src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80"></div>
+<div class="hero"><img id="heroImg" src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80" draggable="false"></div>
 <div class="gallery" id="gallery"></div>
 
 <div class="card" style="border:2px solid #ef4444"><b>🚆🚌 النقل - قطار و كيران - حجز</b><div class="row"><input id="fromCity" placeholder="منين؟ الرباط"><input id="toCity" placeholder="لفين؟ مراكش"></div>
@@ -125,7 +109,6 @@ small{color:#94a3b8}
 <div class="transportBtn" onclick="openCTM()"><span>🚌</span><b>CTM - كيران ستيام</b><span>➡️</span></div>
 <div class="transportBtn" onclick="openGhazala()"><span>🚌</span><b>Ghazala - كيران غزالة</b><span>➡️</span></div>
 <div class="transportBtn" onclick="openSupratours()"><span>🚍</span><b>Supratours</b><span>➡️</span></div></div>
-
 <div class="card" style="border:2px solid #a855f7"><b>🚕 توصيل و حجز السفر</b><input id="travelDest" placeholder="فين بغيتي تمشي؟"><div class="row"><button style="background:#00c853" onclick="openInDrive()">🚕 inDrive</button><button class="blue" onclick="openBooking()">🏨 Booking</button></div><div class="row"><button class="orange" onclick="openBolt()">🛵 Bolt</button><button class="dark" onclick="openAirbnb()">🏠 Airbnb</button></div></div>
 <div class="card" style="border:2px solid #22c55e"><b>🕌 أوقات الصلاة - <span id="prayCityName">Rabat</span></b><div class="prayGrid" id="prayGrid"><div class="prayBox">⏳...</div></div><button class="orange" onclick="getPrayerByGPS()">جيب أوقات الصلاة ديال بلاصتي 📍</button><hr><b>🤲 أذكار السفر</b><p id="dhikrText" style="background:#0f172a;padding:10px;border-radius:10px">سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ</p><div class="row"><button class="teal" onclick="speakDhikr()">🔊 سمع الدعاء</button><button class="blue" onclick="nextDhikr()">دعاء آخر ➡️</button></div></div>
 <div class="card" style="border:2px solid #ef4444"><b>🆘 أمان - إلا تلف</b><div class="row"><button class="red" onclick="saveSafePlace()">📍 سجل بلاصتي الآمنة</button><button class="orange" onclick="showSavedMap()">🗺️ الخريطة المسجلة</button></div><p id="savedPlaceInfo"><small>مازال ما سجلتي حتى بلاصة</small></p><button class="red" onclick="sendSOS()">🆘 صيفط بلاصتي لصاحبي - SOS</button><button class="blue" onclick="callEmergency()">📞 بوليس 19 / إسعاف 15</button></div>
@@ -141,22 +124,23 @@ let myLat=33.5731, myLng=-7.5898, lastAnswer='', progs=[], exps=[], isAdmin=fals
 let photos=JSON.parse(localStorage.getItem('jawla_photos')||'["https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80","https://images.unsplash.com/photo-1553342385-111fd6bc6ab3?w=800&q=80","https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=800&q=80"]');
 let siteName=localStorage.getItem('jawla_site')||'🌍 JAWLA - جولة'; let slogan=localStorage.getItem('jawla_slogan')||'اكتشف المغرب بذكاء'; let hero=localStorage.getItem('jawla_hero')||photos[0];
 document.getElementById('siteName').innerText=siteName; document.getElementById('siteSlogan').innerText=slogan; document.getElementById('heroImg').src=hero; document.getElementById('loginHero').src=hero;
+// منع تنزيل التصاور - كليك يمين + سحب
+document.addEventListener('contextmenu',e=>{ if(e.target.tagName==='IMG') e.preventDefault(); });
 function switchTab(t){ document.getElementById('tabCode').classList.toggle('active',t==='code'); document.getElementById('tabEmail').classList.toggle('active',t==='email'); document.getElementById('formCode').style.display=t==='code'?'block':'none'; document.getElementById('formEmail').style.display=t==='email'?'block':'none'; }
-function loginWithCode(){ let n=document.getElementById('userName').value.trim(); let c=document.getElementById('userCode').value.trim(); let l=document.getElementById('loginLang').value; if(!n) return alert('كتب سميتك'); if(!c||c.length<4) return alert('الكود خاصو 4 على الأقل'); let saved=localStorage.getItem('jawla_userCode'); if(saved && saved!==c && n!==JSON.parse(localStorage.getItem('jawla_user')||'{}').name){ if(!confirm('هاد الكود ماشي ديالك - واش بغيتي تسجل حساب جديد بهاد الكود؟')) return; } localStorage.setItem('jawla_userCode',c); localStorage.setItem('jawla_user',JSON.stringify({name:n,code:c,lang:l})); document.getElementById('langSel').value=l; applyUser(); changeLangFull(); }
-function loginWithEmail(){ let n=document.getElementById('userName2').value.trim(); let e=document.getElementById('userEmail').value.trim(); let p=document.getElementById('userPass').value.trim(); let l=document.getElementById('loginLang').value; if(!n) return alert('كتب سميتك'); if(!e||!e.includes('@')) return alert('كتب بريد صحيح - example@gmail.com'); if(!p||p.length<4) return alert('كلمة السر خاصها 4 على الأقل'); localStorage.setItem('jawla_user',JSON.stringify({name:n,email:e,pass:p,lang:l})); document.getElementById('langSel').value=l; applyUser(); changeLangFull(); }
-function applyUser(){ let u=JSON.parse(localStorage.getItem('jawla_user')||'null'); if(!u) return; document.getElementById('loginScreen').style.display='none'; document.getElementById('userWelcome').innerHTML='👋 مرحبا بيك '+u.name+(u.email?' - '+u.email:''); document.getElementById('langSel').value=u.lang||'darija'; document.getElementById('settingsUser').innerText='👋 '+u.name+(u.email?' - '+u.email:''); document.getElementById('setNameShow').innerText=u.name; document.getElementById('setEmailShow').innerText=u.email||'بالكود'; } applyUser();
-function logoutUser(){ localStorage.removeItem('jawla_user'); location.reload(); }
-function editName(){ let n=prompt('سميتك الجديدة:',JSON.parse(localStorage.getItem('jawla_user')||'{}').name||''); if(!n) return; let u=JSON.parse(localStorage.getItem('jawla_user')||'{}'); u.name=n; localStorage.setItem('jawla_user',JSON.stringify(u)); applyUser(); }
-function editEmail(){ let e=prompt('البريد الجديد:',JSON.parse(localStorage.getItem('jawla_user')||'{}').email||''); if(e===null) return; let u=JSON.parse(localStorage.getItem('jawla_user')||'{}'); u.email=e; localStorage.setItem('jawla_user',JSON.stringify(u)); applyUser(); }
-// ⚙️ إعدادات - احترافية - كتطلع من لتحت
+function loginWithCode(){ let n=document.getElementById('userName').value.trim(); let c=document.getElementById('userCode').value.trim(); let l=document.getElementById('loginLang').value; if(!n) return alert('كتب سميتك'); if(!c||c.length<4) return alert('الكود خاصو 4'); localStorage.setItem('jawla_user',JSON.stringify({name:n,code:c,lang:l,role:'user'})); document.getElementById('langSel').value=l; applyUser(); changeLangFull(); }
+function loginWithEmail(){ let n=document.getElementById('userName2').value.trim(); let e=document.getElementById('userEmail').value.trim(); let p=document.getElementById('userPass').value.trim(); let l=document.getElementById('loginLang').value; if(!n) return alert('كتب سميتك'); if(!e||!e.includes('@')) return alert('كتب بريد صحيح'); if(!p||p.length<4) return alert('كلمة السر خاصها 4'); localStorage.setItem('jawla_user',JSON.stringify({name:n,email:e,pass:p,lang:l,role:'user'})); document.getElementById('langSel').value=l; applyUser(); changeLangFull(); }
+function applyUser(){ let u=JSON.parse(localStorage.getItem('jawla_user')||'null'); if(!u) return; document.getElementById('loginScreen').style.display='none'; document.getElementById('userWelcome').innerHTML='👋 مرحبا بيك '+u.name+(u.email?' - '+u.email:''); document.getElementById('langSel').value=u.lang||'darija'; document.getElementById('settingsUser').innerText='👋 '+u.name+(u.email?' - '+u.email:''); document.getElementById('setNameShow').innerText=u.name; } applyUser();
+function logoutUser(){ localStorage.removeItem('jawla_user'); isAdmin=false; location.reload(); }
+function editName(){ let u=JSON.parse(localStorage.getItem('jawla_user')||'{}'); let n=prompt('سميتك الجديدة:',u.name||''); if(!n) return; u.name=n; localStorage.setItem('jawla_user',JSON.stringify(u)); applyUser(); }
 function openSettings(){ document.getElementById('settingsPanel').style.display='flex'; let s=JSON.parse(localStorage.getItem('jawla_settings')||'{}'); if(s.alarm!==undefined) document.getElementById('setAlarm').checked=s.alarm; if(s.offline!==undefined) document.getElementById('setOffline').checked=s.offline; if(s.gps!==undefined) document.getElementById('setGps').checked=s.gps; }
 function closeSettings(){ document.getElementById('settingsPanel').style.display='none'; }
 function saveSettings(){ let s={alarm:document.getElementById('setAlarm').checked,offline:document.getElementById('setOffline').checked,gps:document.getElementById('setGps').checked}; localStorage.setItem('jawla_settings',JSON.stringify(s)); }
 function changeLangFull(){ let l=document.getElementById('langSel').value; localStorage.setItem('jawla_lang',l); let u=JSON.parse(localStorage.getItem('jawla_user')||'null'); if(u){ u.lang=l; localStorage.setItem('jawla_user',JSON.stringify(u)); } document.documentElement.dir=(['en','fr','es','de','ja','pt','ru','it'].includes(l))?'ltr':'rtl'; }
 if(localStorage.getItem('jawla_lang')){ document.getElementById('langSel').value=localStorage.getItem('jawla_lang'); changeLangFull(); }
-function renderGallery(){ document.getElementById('gallery').innerHTML=photos.map((p,i)=>`<div class="photoItem"><img src="${p}" onclick="document.getElementById('heroImg').src='${p}'">${isAdmin?`<button class="red" onclick="event.stopPropagation();deletePhoto(${i})">X</button>`:''}</div>`).join(''); document.getElementById('loginGallery').innerHTML=photos.map(p=>`<img src="${p}">`).join(''); } renderGallery();
-function deletePhoto(i){ if(!isAdmin) return; photos.splice(i,1); localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); }
-function uploadPhoto(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{ photos.push(e.target.result); try{ localStorage.setItem('jawla_photos',JSON.stringify(photos)); }catch(err){ alert('⚠️ التصويرة كبيرة'); photos.pop(); return; } renderGallery(); document.getElementById('heroImg').src=e.target.result; alert('✅ طلعات'); }; r.readAsDataURL(f); }
+function renderGallery(){ document.getElementById('gallery').innerHTML=photos.map((p,i)=>`<div class="photoItem"><img src="${p}" draggable="false" onclick="document.getElementById('heroImg').src='${p}'">${isAdmin?`<button class="red" onclick="event.stopPropagation();deletePhoto(${i})">X</button>`:''}</div>`).join(''); document.getElementById('loginGallery').innerHTML=photos.map(p=>`<img src="${p}" draggable="false">`).join(''); } renderGallery();
+function deletePhoto(i){ if(!isAdmin){ alert('⛔ ما عندكش صلاحية - غي Admin'); return; } if(!confirm('تحيد هاد التصويرة؟')) return; photos.splice(i,1); localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); }
+function clearPhotos(){ if(!isAdmin){ alert('⛔ غي Admin'); return; } if(!confirm('تمسح كاع التصاور؟')) return; photos=[]; localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); }
+function uploadPhoto(input){ if(!isAdmin){ alert('⛔ ما عندكش صلاحية - غي Admin كيطلع التصاور'); input.value=''; return; } let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{ photos.push(e.target.result); try{ localStorage.setItem('jawla_photos',JSON.stringify(photos)); }catch(err){ alert('⚠️ التصويرة كبيرة'); photos.pop(); return; } renderGallery(); document.getElementById('heroImg').src=e.target.result; alert('✅ طلعات - Admin'); }; r.readAsDataURL(f); }
 function getCities(){ return {from:document.getElementById('fromCity').value.trim()||'Rabat',to:document.getElementById('toCity').value.trim()||'Marrakech'}; }
 function openONCF(){ let c=getCities(); window.open('https://www.oncf-voyages.ma/?from='+encodeURIComponent(c.from)+'&to='+encodeURIComponent(c.to),'_blank'); }
 function openCTM(){ let c=getCities(); window.open('https://www.ctm.ma/?from='+encodeURIComponent(c.from)+'&to='+encodeURIComponent(c.to),'_blank'); }
@@ -177,17 +161,17 @@ function saveSafePlace(){ localStorage.setItem('jawla_safeLat',myLat); localStor
 function showSavedMap(){ let lat=localStorage.getItem('jawla_safeLat'); let lng=localStorage.getItem('jawla_safeLng'); if(!lat) return alert('سجل بلاصتك الآمنة بعدا'); document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(parseFloat(lng)-0.05)+'%2C'+(parseFloat(lat)-0.05)+'%2C'+(parseFloat(lng)+0.05)+'%2C'+(parseFloat(lat)+0.05)+'&layer=mapnik&marker='+lat+'%2C'+lng; }
 function sendSOS(){ let link='https://www.google.com/maps?q='+myLat+','+myLng; window.open('https://wa.me/?text='+encodeURIComponent('🆘 SOS JAWLA - أنا تالف - بلاصتي: '+link),'_blank'); }
 function callEmergency(){ if(confirm('عيط للبوليس 19؟')) window.location.href='tel:19'; }
-function openAdmin(){ let pin=localStorage.getItem('jawla_pin')||'1234'; let t=prompt('👑 دخل الكود السري:'); if(t===pin){ isAdmin=true; renderGallery(); document.getElementById('adminPanel').style.display='block'; document.getElementById('keyInput').value=localStorage.getItem('jawla_key')||''; document.getElementById('newSiteName').value=siteName; document.getElementById('newSlogan').value=slogan; alert('✅ مرحبا آدم - Admin'); } else if(t!==null) alert('❌ الكود غالط'); }
+function openAdmin(){ let pin=localStorage.getItem('jawla_pin')||'1234'; let t=prompt('👑 دخل الكود السري ديال Admin:'); if(t===pin){ isAdmin=true; renderGallery(); document.getElementById('adminPanel').style.display='block'; document.getElementById('keyInput').value=localStorage.getItem('jawla_key')||''; document.getElementById('newSiteName').value=siteName; document.getElementById('newSlogan').value=slogan; alert('✅ مرحبا آدم - دابا نتا Admin - التصاور بانو ليك بوحدك'); } else if(t!==null) alert('❌ الكود غالط'); }
 function logoutAdmin(){ isAdmin=false; renderGallery(); document.getElementById('adminPanel').style.display='none'; }
-function changePin(){ let n=document.getElementById('newPin').value.trim(); if(n.length<4) return alert('الكود خاصو 4'); localStorage.setItem('jawla_pin',n); alert('✅ تبدل: '+n); }
-function saveSite(){ let n=document.getElementById('newSiteName')?document.getElementById('newSiteName').value.trim():''; let s=document.getElementById('newSlogan')?document.getElementById('newSlogan').value.trim():''; let ph=document.getElementById('newPhoto')?document.getElementById('newPhoto').value.trim():''; if(n){ siteName=n; localStorage.setItem('jawla_site',n); document.getElementById('siteName').innerText=n; } if(s){ slogan=s; localStorage.setItem('jawla_slogan',s); document.getElementById('siteSlogan').innerText=s; } if(ph){ photos.push(ph); localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); } alert('✅ تحفظ'); }
+function changePin(){ if(!isAdmin) return; let n=document.getElementById('newPin').value.trim(); if(n.length<4) return alert('الكود خاصو 4'); localStorage.setItem('jawla_pin',n); alert('✅ تبدل: '+n); }
+function saveSite(){ if(!isAdmin){ alert('⛔ غي Admin كيبدل الموقع'); return; } let n=document.getElementById('newSiteName')?document.getElementById('newSiteName').value.trim():''; let s=document.getElementById('newSlogan')?document.getElementById('newSlogan').value.trim():''; let ph=document.getElementById('newPhoto')?document.getElementById('newPhoto').value.trim():''; if(n){ siteName=n; localStorage.setItem('jawla_site',n); document.getElementById('siteName').innerText=n; } if(s){ slogan=s; localStorage.setItem('jawla_slogan',s); document.getElementById('siteSlogan').innerText=s; } if(ph){ photos.push(ph); localStorage.setItem('jawla_photos',JSON.stringify(photos)); renderGallery(); } alert('✅ تحفظ - Admin'); }
 async function getRates(base){ try{ let r=await fetch('https://open.er-api.com/v6/latest/'+base); let d=await r.json(); return d.rates; }catch(e){ return {MAD:9.1,USD:1,EUR:0.92,GBP:0.79,CHF:0.88,CAD:1.38,AED:3.67,SAR:3.75,JPY:150}; } }
 async function convertMoney(){ let from=document.getElementById('fromCurr').value; let to=document.getElementById('toCurr').value; let amt=parseFloat(document.getElementById('madAmount').value)||0; let rates=await getRates(from); document.getElementById('convertResult').innerText='✅ '+amt+' '+from+' = '+(amt*(rates[to]||0)).toFixed(2)+' '+to; let list=[['🇲🇦 درهم','MAD'],['🇺🇸 دولار','USD'],['🇪🇺 أورو','EUR'],['🇬🇧 جنيه','GBP'],['🇨🇭 فرنك','CHF'],['🇦🇪 إماراتي','AED'],['🇸🇦 سعودي','SAR'],['🇯🇵 ين','JPY']]; document.getElementById('currGrid').innerHTML=list.map(x=>`<div class="currBox">${x[0]}<br><b>${(amt*(rates[x[1]]||0)).toFixed(2)} ${x[1]}</b></div>`).join(''); } convertMoney();
 function nearestExchange(){ window.open('https://www.google.com/maps/search/bureau+de+change/@'+myLat+','+myLng+',15z','_blank'); }
 function nearestBank(){ window.open('https://www.google.com/maps/search/ATM+bank/@'+myLat+','+myLng+',15z','_blank'); }
 const LANGS={darija:{code:'ar-MA'},ar:{code:'ar-SA'},fr:{code:'fr-FR'},en:{code:'en-US'},es:{code:'es-ES'},de:{code:'de-DE'},ja:{code:'ja-JP'},pt:{code:'pt-PT'},ru:{code:'ru-RU'},it:{code:'it-IT'}};
 function curLang(){ return document.getElementById('langSel').value; }
-function saveKey(){ let k=document.getElementById('keyInput').value.trim().replace(/["'\s]/g,''); if(!k) return alert('لصق Key'); localStorage.setItem('jawla_key',k); alert('✅ تحفظ'); }
+function saveKey(){ if(!isAdmin) return; let k=document.getElementById('keyInput').value.trim().replace(/["'\s]/g,''); if(!k) return alert('لصق Key'); localStorage.setItem('jawla_key',k); alert('✅ تحفظ'); }
 async function callGemini(k,text){ const models=['gemini-3.5-flash-lite','gemini-3-flash-preview','gemini-2.5-flash-lite','gemini-2.0-flash']; let last=''; for(let m of models){ try{ let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:text}]}]})}); let d=await r.json(); if(r.ok) return d.candidates[0].content.parts[0].text; last=d.error?d.error.message:'error'; if(last.includes('API key')) throw new Error(last); }catch(e){ if(e.message.includes('API key')) throw e; last=e.message; } } throw new Error(last); }
 async function testAI(){ let k=document.getElementById('keyInput').value.trim().replace(/["'\s]/g,''); if(!k) return alert('لصق Key'); document.getElementById('testResult').innerText='⏳...'; try{ await callGemini(k,'قول سلام'); document.getElementById('testResult').innerText='✅ AI خدام!'; }catch(e){ document.getElementById('testResult').innerText='❌ '+e.message; } }
 function getGPS(){ if(!navigator.geolocation) return alert('GPS ما خدامش'); navigator.geolocation.getCurrentPosition(p=>{ myLat=p.coords.latitude; myLng=p.coords.longitude; document.getElementById('gpsState').innerText='📍 GPS: ON'; document.getElementById('gpsInfo').innerHTML='📍 بلاصتك: '+myLat.toFixed(4)+' , '+myLng.toFixed(4); document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(myLng-0.05)+'%2C'+(myLat-0.05)+'%2C'+(myLng+0.05)+'%2C'+(myLat+0.05)+'&layer=mapnik&marker='+myLat+'%2C'+myLng; }); }
